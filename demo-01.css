@@ -44,7 +44,7 @@
 .gdd h4 { font-size: 1.08em; line-height: 1.25; margin-bottom: 6px; }
 .gdd p, .gdd blockquote { max-width: 72ch; text-wrap: pretty; }
 .gdd p + p, .gdd blockquote { margin: .85em 0 0; }
-.gdd :is(.split, .halves, .cat) {
+.gdd :is(.split, .cat) {
   display: grid;
   grid-template-columns: var(--detail-columns);
   gap: var(--column-gap);
@@ -129,57 +129,29 @@
 .gdd .split.row { align-items: center; }
 .gdd .row > .photo { width: 100%; }
 .paper { background: white; }
-.gdd .split:has(.scoring) {
-  grid-template-rows: auto 1fr;
+.gdd .chapter-intro p,
+.gdd .reflection p,
+.gdd .scoring-section p {
+  max-width: none;
+}
+.gdd .scoring-section {
+  grid-template-columns: minmax(0, 1fr) 33%;
   align-items: start;
-  row-gap: 24px;
+  row-gap: 32px;
   padding-block: var(--group-space);
   border-block: 1px solid var(--line);
 }
-.scoring { grid-column: 2; grid-row: 1 / 3; }
-.gdd .row > .scorecard { grid-column: 1; grid-row: 2; width: min(48%, 254px); }
-.chapter > .split:first-child:not(:has(.photos)) .copy:first-child p { max-width: 46ch; }
+.scoring-section > .copy { grid-column: 1 / -1; }
+.scorecard { align-self: center; }
+
+/* Keep each catflow paragraph beside its own illustration, in document order. */
+.catflow { --detail-columns: minmax(0, 58fr) minmax(0, 42fr); }
+.catflow .row p { max-width: none; }
+.gdd .catflow .row:has(.materials) { margin-top: 28px; }
 .gdd .row > .device { aspect-ratio: 2.1; overflow: hidden; }
 .device img { object-position: top; }
-.gdd .split.marker {
-  grid-template-columns: minmax(0, 1fr) 108px;
-  margin-top: 24px;
-  gap: 20px;
-  align-items: center;
-}
-
-/* Pair the two material studies, then keep the alert markers with their explanation. */
-@media (min-width: 761px) {
-  .chapter:has(.marker) {
-    --detail-columns: repeat(2, minmax(0, 1fr));
-    display: grid;
-    grid-template-columns: var(--detail-columns);
-    column-gap: var(--column-gap);
-    grid-template-areas:
-      "intro intro"
-      "weight materials"
-      "trigger diagram"
-      "marker diagram"
-      "points points"
-      "setup setup";
-  }
-  .chapter:has(.marker) > .split:first-child { grid-area: intro; }
-  .row:has(+ .row .materials) { grid-area: weight; }
-  .row:has(.materials) { grid-area: materials; }
-  .gdd .row:has(+ .row .materials), .gdd .row:has(.materials) {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: stretch;
-    gap: 22px;
-  }
-  .gdd .row:has(.device) { display: contents; }
-  .row:has(.device) .copy { grid-area: trigger; margin-top: var(--group-space); }
-  .gdd .row > .device { grid-area: diagram; align-self: center; margin-top: var(--group-space); }
-  .marker { grid-area: marker; }
-  .info { grid-area: points; }
-  .setup { grid-area: setup; }
-}
+.gdd .marker { margin-top: 24px; }
+.marker > .photo { max-width: 112px; justify-self: center; }
 
 /* Cards share one row next to the notes on where information lives. */
 .info {
@@ -201,7 +173,6 @@
   align-self: center;
 }
 
-.gdd .halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cats > p { max-width: 68ch; }
 .cats .thirds { margin-top: var(--group-space); }
 .gdd .cat {
@@ -240,21 +211,7 @@
   .opening .photos, .chapter .photos { width: 100%; margin: 0; }
   .chapter .split:has(.photos) > .copy { display: block; }
   .chapter .split:has(.photos) h3 { margin-top: 28px; }
-  .gdd .row > .scorecard { width: min(65%, 268px); }
-}
-
-@media (min-width: 761px) and (max-width: 1100px) {
-  .chapter:has(.marker) {
-    grid-template-areas:
-      "intro intro"
-      "weight materials"
-      "trigger diagram"
-      "trigger marker"
-      "points points"
-      "setup setup";
-  }
-  .gdd .row > .device { align-self: end; }
-  .gdd .split.marker { align-self: start; grid-template-columns: 1fr 25%; }
+  .scorecard { align-self: start; }
 }
 
 @media (max-width: 940px) {
@@ -265,11 +222,9 @@
     gap: 24px;
   }
   .chapter:has(.reasons) > .split:first-child { margin-bottom: 0; }
-  .chapter > .split:first-child:not(:has(.photos)) .copy:first-child p { max-width: 68ch; }
   .gdd .playtest { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 24px; }
   .playtest .copy { grid-column: 2; margin-top: 0; }
   .playtest .photo { grid-column: 1; grid-row: 1; width: 100%; }
-  .gdd .row > .scorecard { width: min(100%, 260px); }
   .gdd .cat { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .cat .cat-images { grid-column: 1; grid-row: 3; margin-top: 20px; }
   .cat h3 { grid-row: 1; }
@@ -280,16 +235,14 @@
   :root { --section-space: 40px; --group-space: 32px; --image-gap: 10px; }
   .frame { width: calc(100% - 40px); }
   .top { gap: 10px 18px; }
-  .gdd .split.row, .gdd .halves, .gdd .info, .gdd .split:has(.scoring) {
+  .gdd .split.row, .gdd .info {
     display: flex;
     flex-direction: column;
     gap: 20px;
     align-items: stretch;
   }
   .gdd .row > .scorecard { width: min(86%, 300px); align-self: center; }
-  .scoring { order: 1; }
   .gdd .split.marker { display: grid; grid-template-columns: 1fr 23%; align-items: center; gap: 18px; }
-  .gdd .marker > .photo { max-width: 112px; justify-self: center; }
   .gdd .info { gap: 0; }
   .info-grid { display: flex; flex-direction: column-reverse; margin-block: .85em; gap: 20px; }
   .info-grid .copy { margin: 0; }
