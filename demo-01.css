@@ -69,23 +69,37 @@
 .overview .photo:first-of-type { grid-column: 3; }
 .overview .photo:last-of-type { grid-column: 5; }
 
-.rulebook-entry {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
+.project-documents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--image-gap);
+  max-width: 480px;
   margin-top: 24px;
-  padding-top: 16px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
-.rulebook-open {
-  display: inline-flex;
+.document-entry {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.document-open {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--teal);
   font: 600 1rem/1.4 "Segoe UI", Arial, sans-serif;
 }
-.rulebook-open img { width: 72px; border-radius: 3px; }
+.document-open img {
+  width: auto;
+  height: clamp(120px, 10vw, 144px);
+  outline: 1px solid var(--line);
+}
+.document-open:hover img,
+.document-open:focus-visible img { outline: 2px solid var(--teal); }
 .rulebook-download { color: var(--teal); font: 1rem/1.4 "Segoe UI", Arial, sans-serif; }
 .rulebook-reader { width: min(100%, 800px); margin: 40px auto 0; }
 .rulebook-reader header { margin-bottom: 28px; }
