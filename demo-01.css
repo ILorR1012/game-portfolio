@@ -69,6 +69,38 @@
 .overview .photo:first-of-type { grid-column: 3; }
 .overview .photo:last-of-type { grid-column: 5; }
 
+.rulebook-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.rulebook-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--teal);
+  font: 600 1rem/1.4 "Segoe UI", Arial, sans-serif;
+}
+.rulebook-open img { width: 72px; border-radius: 3px; }
+.rulebook-download { color: var(--teal); font: 1rem/1.4 "Segoe UI", Arial, sans-serif; }
+.rulebook-reader { width: min(100%, 800px); margin: 40px auto 0; }
+.rulebook-reader header { margin-bottom: 28px; }
+.rulebook-reader h1 { margin-block: 24px 16px; }
+.rulebook-reader .rulebook-pages {
+  display: grid;
+  gap: 18px;
+}
+.rulebook-reader .rulebook-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.rulebook-reader img { border: 1px solid var(--line); }
+
 /* The question introduces the chapter. The three photos sit by the action description. */
 .chapter > .split:has(.photos) {
   grid-template-rows: auto auto auto auto auto;
