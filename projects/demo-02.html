@@ -6,23 +6,295 @@
   <meta name="description" content="An independent game design portfolio featuring five completed demos.">
   <title>Demo 02 | Game Design Portfolio</title>
   <link rel="stylesheet" href="../style.css">
-  
+  <link rel="stylesheet" href="../demo-02.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="frame top"><a class="brand" href="../index.html">Game Design Portfolio</a><nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../resume.html">Resume</a></nav></header>
-  <main class="frame" id="main">
-    <section class="case-intro"><a class="back" href="../index.html#work">← All projects</a><h1>Demo 02</h1>
-    </section>
-    <div class="cover placeholder tone-1" aria-hidden="true"><span>02</span><small>GAME COVER</small></div>
-    
-    
-    <p class="draft">Project materials pending.</p>
-    
-    
-    
-    
-    <nav class="project-nav" aria-label="Project navigation"><a href="../index.html#work">← All projects</a><a href="demo-03.html">Next · Demo 03 →</a></nav></main>
+  <main class="frame" id="main"><article class="gdd platformer">
+<section>
+<h1>Game Overview</h1>
+<div class="intro-game">
+<div class="intro-copy">
+<h3>Game Information</h3>
+<p class="game-name"><span>Not Always Right</span>     Single-player 2D side-scrolling platformer   /   PC   /   Unity</p>
+<p class="game-credits"><span>Design &amp; Development</span>    Ruxin Zheng   ·   Solo project   ·   March–August 2026 (with breaks)</p>
+<p>I designed the gameplay, levels, and narrative, built the levels and UI in Unity, and refined the game through playtesting. I drew some of the art and used free assets for the rest. I worked with AI on coding and debugging.</p>
+<div class="game-links">
+<a class="play-demo" href="https://ilorr.itch.io/not-always-right" target="_blank" rel="noopener">Play on itch.io</a>
+<a href="https://youtu.be/Gzhv-cGRb0U" target="_blank" rel="noopener">YouTube</a>
+</div>
+</div>
+<div class="game-video">
+<a href="https://youtu.be/Gzhv-cGRb0U" aria-label="Play Not Always Right gameplay video" data-embed="https://www.youtube-nocookie.com/embed/Gzhv-cGRb0U?autoplay=1&amp;playsinline=1&amp;rel=0">
+<img src="../assets/demo-02/cover.png" alt="" width="1352" height="750" loading="eager" decoding="async">
+</a>
+</div>
+</div>
+<h3>High Concept</h3>
+<p>A little traveler leaves home on her own for the first time. Before she sets out, everyone tells her to keep going right. But the farther she goes, the more she wonders what’s up there in the sky.</p>
+<p>Players control the traveler’s movement and jumps. She becomes a light-footed yellow fox in yellow zones and a heavy blue rabbit in blue zones. Her form depends on where she is, even in midair. Players plan ahead by reading the colors along their route to predict how she’ll move and interact with the level’s mechanics.</p>
+<h3>Inspiration — Why I Made This Game</h3>
+<p>Throughout my four years at university, I kept going back and forth between two paths. Many people around me thought I’d make a good teacher. I wasn’t particularly drawn to teaching, but it offered a relatively secure future. What I really wanted was to make games. Still, the uncertainty of that path often scared me.</p>
+<p>As I weighed my options, I began to see how much my judgment depended on my state of mind.</p>
+<p>When I felt optimistic, I was more willing to take risks. I believed I could build a life around what I loved. When I felt pessimistic, practical concerns took over, and a steady career seemed like the wiser choice.</p>
+<p>What unsettled me was that I could reach opposite conclusions even when nothing in my life had changed. Both felt equally true to me. I couldn’t choose when to feel optimistic or pessimistic, and I kept finding myself torn between the two.</p>
+<p>I love playing platformers and designing levels for them. So I turned those four years of indecision into a fairy tale about which way to go, told through a platformer.</p>
+<p>I hope even players whose lives are very different from mine can see themselves in the little traveler and recall a time when a big decision left them feeling pulled in opposite directions by two versions of themselves.</p>
+<h3>Design Challenge &amp; Intended Player Experience</h3>
+<p class="design-question">How could playing a 2D platformer give players a sense of the uncertainty and inner conflict I felt as I wavered between two paths during my four years at university?</p>
+<p>I wanted players to feel how jarring it is to change states without choosing to, yet stay in control of their movements. As they learn the rules, they can anticipate those shifts and use them to solve puzzles. After a few tries, they should feel the satisfaction of stringing together moves they once stumbled through and clearing a challenge in one go.</p>
+<h3>Game Flow &amp; Core Gameplay Loop</h3>
+<a class="illustration flowchart" href="../assets/demo-02/flow.png" target="_blank" rel="noopener"><img src="../assets/demo-02/flow.png" alt="Game Flow &amp; Core Gameplay Loop" width="3520" height="2192" loading="lazy" decoding="async"></a>
+</section>
+
+<section>
+<h2>Core Mechanics <span class="chapter-question">— How Can a State of Mind Change the Feel of the Controls?</span></h2>
+<h3>Two States of Mind</h3>
+<p>I gave the traveler’s two states of mind distinct physical forms. A light-footed yellow fox (Light) embodies her optimism. A heavy blue rabbit (Heavy) embodies her pessimism. When optimistic, she’s willing to take risks to see how far she can go. When pessimistic, she’s more cautious and wants to be sure of every step. I built these differences into the actions players perform most often. Each form has strengths and drawbacks. Neither is always the better choice.</p>
+<table class="movement">
+<thead>
+<tr>
+<th scope="col">Movement property</th>
+<th scope="col"><img src="../assets/demo-02/light.png" alt="" width="768" height="768" loading="lazy" decoding="async">Yellow fox · L (Light)</th>
+<th scope="col"><img src="../assets/demo-02/heavy.png" alt="" width="768" height="768" loading="lazy" decoding="async">Blue rabbit · H (Heavy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Top speed (units/s)</th>
+<td><span class="stat">12</span>    Runs faster and covers wider gaps</td>
+<td><span class="stat">7</span>    Slower, with finer control</td>
+</tr>
+<tr>
+<th scope="row">Gravity scale</th>
+<td><span class="stat">3</span>    Stays airborne longer</td>
+<td><span class="stat">8</span>    Falls back to the ground sooner</td>
+</tr>
+<tr>
+<th scope="row">Takeoff speed (units/s)</th>
+<td><span class="stat">16</span>    Lower gravity allows higher jumps</td>
+<td><span class="stat">22</span>    Higher gravity results in lower jumps</td>
+</tr>
+<tr>
+<th scope="row">Ground deceleration (units/s²)</th>
+<td><span class="stat">20</span>    Slides after the player lets go</td>
+<td><span class="stat">140</span>    Stops quickly on release</td>
+</tr>
+</tbody>
+</table>
+<p>The same input produces very different movements in each form. I wanted the sudden change in how the controls feel to convey how jarring it was for me to swing between these two states of mind. A player might judge where the traveler will land based on her form at takeoff. If she switches in midair, that estimate may no longer hold, and the player has to adjust immediately.</p>
+<h3>The State-Switching Mechanic</h3>
+<p>I had little say in when I felt optimistic or pessimistic. I wanted players to experience that lack of choice, yet a precision platformer depends on giving them control over the character. How could I achieve both? I tried several ways of switching states.</p>
+<div class="pair switching">
+<div>
+<h4>A Pendulum-Style Mood Meter</h4>
+<p>The meter ran from extreme pessimism to extreme optimism. Its indicator drifted toward the end that matched the traveler’s current state. The farther it moved from the center, the faster it traveled toward that extreme. The traveler’s movement abilities changed with it. In testing, I constantly worried about losing control of the meter. I felt rushed even when I stopped to study the next jump. Keeping the meter in check took so much of my attention that it dulled the pleasure of exploring and solving puzzles.</p>
+<h4>State-Switching Pickups</h4>
+<p>Touching a pickup put the traveler in the corresponding state. Planning ahead became easier, but I soon treated each state as an ability to collect when I needed it to clear an obstacle. Players had so much control over which state they were in that the changes no longer felt involuntary.</p>
+<h4>Colored Zones</h4>
+<p>I also tried two other triggers for switching states. Moving boundaries gave players too little control over when they switched. Basing the switch on the tile underfoot gave them too much.</p>
+<p>I settled on dividing each level into yellow and blue zones. The traveler’s location determines her state. Some zones are unavoidable, so players have to accept the switch. Even sliding half a step too far can trigger a change they never intended. Yet clearly visible boundaries make those changes predictable. Players can stop to study the layout and plan where to jump, how fast to move, and when to cross. This echoed my own experience. The people around me, my surroundings, and the information I took in all shaped how I saw my future, often without my realizing it.</p>
+<p>The environment determines the traveler’s state. Players decide how to adapt and make use of it.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/state-switching.png" target="_blank" rel="noopener"><img src="../assets/demo-02/state-switching.png" alt="The State-Switching Mechanic" width="7680" height="6752" loading="lazy" decoding="async"></a>
+</div>
+</section>
+
+<section>
+<h2>Level Mechanics <span class="chapter-question">— How Can the Environment Express a State of Mind?</span></h2>
+<h3>Primary Mechanics</h3>
+<p>The yellow fox runs faster and jumps higher. Why would anyone want to switch back to the blue rabbit? For each of the first three levels, I chose a force that affects movement. In the very same situation, each state of mind brings its own advantages and drawbacks.</p>
+<table class="primary">
+<thead>
+<tr>
+<th scope="col">Level, mechanic &amp; metaphor</th>
+<th scope="col">Yellow fox (L)</th>
+<th scope="col">Blue rabbit (H)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">L1   Water <span class="metaphor">Loss of control and feeling trapped</span><a class="illustration" href="../assets/demo-02/water.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/water.gif" alt="L1   Water" width="426" height="240" loading="lazy" decoding="async"></a></th>
+<td>She can walk on water but can’t dive. If she switches from blue to yellow underwater, buoyancy launches her out of the water. The deeper she is, the stronger the upward push.</td>
+<td>She can dive, explore underwater, and swim up. She slowly sinks when the player releases the movement keys. Players must watch her oxygen supply.</td>
+</tr>
+<tr>
+<th scope="row">L2   Wind <span class="metaphor">Opportunity and risk</span><a class="illustration" href="../assets/demo-02/wind.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/wind.gif" alt="L2   Wind" width="426" height="240" loading="lazy" decoding="async"></a></th>
+<td>The wind affects her strongly. A tailwind extends her jumps, and an updraft lifts her higher. A headwind can blow her off course.</td>
+<td>The wind has less effect on her. She can make steady progress even against a headwind.</td>
+</tr>
+<tr>
+<th scope="row">L3   The crowd <span class="metaphor">Autonomy and conformity</span><a class="illustration" href="../assets/demo-02/crowd.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/crowd.gif" alt="L3   The crowd" width="426" height="240" loading="lazy" decoding="async"></a></th>
+<td>She can move freely through a crowd without getting swept along, making it easier to dodge thorns and other hazards.</td>
+<td>The crowd can carry her smoothly across a gap, but it can also take her somewhere she doesn’t want to go.</td>
+</tr>
+</tbody>
+</table>
+<p>L4   The pressure of a looming decision. The final level recombines familiar mechanics from the first three. As the zones get narrower, the traveler switches states more often. The very rules players used to overcome obstacles now convey her indecision as the moment of choice draws near.</p>
+<h3>Secondary Mechanics</h3>
+<p>Once I’d chosen a primary mechanic, I explored what players could do with it and how it might work with other rules. I then designed secondary mechanics for each level that ask players to consider several interactions at once.</p>
+<h4>Secondary Mechanics at a Glance</h4>
+<table class="secondary">
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Mechanic</th>
+<th scope="col">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">L1</th>
+<td>Directional moving platform<a class="illustration" href="../assets/demo-02/moving-platform.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/moving-platform.gif" alt="Directional moving platform" width="426" height="240" loading="lazy" decoding="async"></a></td>
+<td>The platform follows the yellow or blue arrow matching her color when she lands. Switching mid-ride won’t redirect it. The direction resets only when she lands again, even after a jump in place.</td>
+</tr>
+<tr>
+<th scope="row">L2</th>
+<td>Color-dependent blocks<a class="illustration" href="../assets/demo-02/color-blocks.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/color-blocks.gif" alt="Color-dependent blocks" width="426" height="240" loading="lazy" decoding="async"></a></td>
+<td>Blocks matching the traveler’s color turn solid and support her weight. She can pass through the translucent blocks of the other color. The two sets swap roles when she switches.</td>
+</tr>
+<tr>
+<th scope="row">L3</th>
+<td>Bumper ball<a class="illustration" href="../assets/demo-02/bumper-ball.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/bumper-ball.gif" alt="Bumper ball" width="426" height="240" loading="lazy" decoding="async"></a></td>
+<td>The ball launches her away from its center. The direction depends on where she makes contact.</td>
+</tr>
+<tr>
+<th scope="row">L3</th>
+<td>Jump-activated platform<a class="illustration" href="../assets/demo-02/jump-platform.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/jump-platform.gif" alt="Jump-activated platform" width="426" height="240" loading="lazy" decoding="async"></a></td>
+<td>The platform waits at one endpoint. When the player presses the jump key, it moves to the other. The standard version stops there. The launch version also propels its rider in the direction of travel.</td>
+</tr>
+</tbody>
+</table>
+<p>I refined the level mechanics over several iterations to improve the gameplay. The bumper ball, for instance, originally launched the traveler along a line from its center through the point of contact. Even a slight shift in that point could send her far off target. I divided the ball into six sectors, each with a fixed launch direction. Players still have to aim for the correct sector, but they no longer need to hit an exact point.</p>
+<p>Common elements such as bounce pads and thorns provide extra movement options and hazards across levels.</p>
+</section>
+
+<section>
+<h2>Level Design <span class="chapter-question">— How Can Four Levels Trace Four Years of Changing Emotions?</span></h2>
+<h3>From Four Years to Four Levels</h3>
+<p>Each level corresponds to one year of university. I used the setting, the mechanics, and what happens to the traveler to convey how my state of mind changed from year to year.</p>
+<table class="years">
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">My experience</th>
+<th scope="col">The traveler’s experience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Year 1 / L1</th>
+<td>I wondered if I’d chosen the right major.</td>
+<td>She dives deep underwater, feeling the weight of the water and struggling to breathe.</td>
+</tr>
+<tr>
+<th scope="row">Year 2 / L2</th>
+<td>I made new friends and discovered new possibilities.</td>
+<td>The wind lifts her into the air. She begins to wonder what’s up there.</td>
+</tr>
+<tr>
+<th scope="row">Year 3 / L3</th>
+<td>People around me were preparing for exams to enter graduate school, join the civil service, or secure permanent posts in public institutions.</td>
+<td>The crowd carries her somewhere she doesn’t want to go. She starts trying to break free.</td>
+</tr>
+<tr>
+<th scope="row">Year 4 / L4</th>
+<td>I decided to apply for a master’s in game design.</td>
+<td>After much hesitation, she finally decides to stop going right and sets off upward.</td>
+</tr>
+</tbody>
+</table>
+<div class="pair sketch">
+<div>
+<h3>Designing Individual Levels</h3>
+<p>I started in FigJam by mapping out the uses of each primary and secondary mechanic. In Procreate, I sketched short sections of a level to explore how the mechanics might work together.</p>
+<p>I chose the sections I wanted to keep and arranged them in four stages — introduction, practice, combination, and mastery. I then blocked out the entire level in Unity. I played through the blockout and adjusted it over several passes. Once I could complete it smoothly, I laid out the art using Unity’s Tilemap system.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/level-1-sketch.png" target="_blank" rel="noopener"><img src="../assets/demo-02/level-1-sketch.png" alt="Level 1 sketches" width="5058" height="8932" loading="lazy" decoding="async"></a>
+</div>
+<div class="pair">
+<div>
+<h3>Designing the Upward Experience</h3>
+<p>The traveler keeps going right because she’s following her family’s advice. For players familiar with side-scrolling platformers, moving right already feels natural. In Level 2, updrafts lift her off the ground again and again. A bounce pad at the end sends her soaring. I had her call out “Higher!” in midair. Only after the jump ends does the narration ask, “What if she didn’t always have to go right?” I wanted players to discover the joy of exploring upward for themselves, then share the traveler’s curiosity about a different direction.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/upward.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/upward.gif" alt="Designing the Upward Experience" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+</section>
+
+<section>
+<h2>Narrative Design <span class="chapter-question">— How Can Players Share in Her Struggle and Final Choice?</span></h2>
+<div class="pair">
+<div>
+<h3>Narration Between Levels</h3>
+<p>Between levels, narration sets the scene and traces the traveler’s changing moods. Players press Enter to turn the page, so they can read at their own pace and reflect on the path they’ve just taken.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/narration.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/narration.gif" alt="Narration Between Levels" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+<div class="pair">
+<div>
+<h3>Speech Bubbles</h3>
+<p>Speech bubbles let players read the traveler’s thoughts as they play. I also wrote tutorial hints as her observations about how things work in the level, so players can try out her ideas on the spot.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/speech-bubbles.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/speech-bubbles.gif" alt="Speech Bubbles" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+<h3>Storytelling Techniques Unique to Level 4</h3>
+<div class="pair">
+<div>
+<h4>Arguing with Herself in Two States of Mind</h4>
+<p>A moving platform carries the traveler through different colored zones. Even if players take their hands off the keyboard, she keeps switching states. I wanted them to feel why she’s so torn. Her thoughts contradict each other, yet she genuinely believes both.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/argument.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/argument.gif" alt="Arguing with Herself in Two States of Mind" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+<div class="pair">
+<div>
+<h4>A Growing Inner Conflict</h4>
+<p>In the first sequence, I gave players time to weigh the traveler’s two points of view. In the second, I deliberately let bubbles overlap so that each new thought interrupts the last before players can finish reading it.</p>
+<p>I made the camera tremble faster and faster to evoke the tension of a racing heart. I let the background fade to isolate the traveler from her surroundings and make her own thoughts feel as if they’re closing in on her.</p>
+<p>I wanted the sudden quiet to draw attention to one line, “It’s time...” She still has doubts, but she’s had enough of going back and forth. It’s time to choose.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/conflict.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/conflict.gif" alt="A Growing Inner Conflict" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+<h4>Breaking Free from Control</h4>
+<p>My original ending had two doors, one for each path the traveler was torn between. Players would choose by guiding her through one of them.</p>
+<p>The story draws on my own experience. In my final year of university, I decided to change fields and apply for a master’s in game design. To stay true to that decision, I dropped the branching ending and had the traveler choose to go up.</p>
+<div class="pair ending">
+<div>
+<p>At the climax, I wanted players to feel as though the fourth wall had just broken.</p>
+<p>At the start, keyboard prompts float above the traveler’s head to teach players the controls, a familiar sight in side-scrolling platformers. At the end, I bring back one of those prompts, RIGHT.</p>
+<p>This time, the traveler leaps up on her own and shatters it with her head.</p>
+<p>I chose a jump, the action players know best, to show the traveler acting of her own free will. I wanted players to realize, all at once, that they hadn’t pressed the jump key.</p>
+<p>She’s just broken the very instruction that taught players how to control her. I wanted them to reconsider what it means to control her and, in turn, to question their own assumptions.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/breaking-free.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/breaking-free.gif" alt="Breaking Free from Control" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+<p>The traveler keeps going right because everyone tells her to. But why does the person at the keyboard take it for granted that going right means moving forward? Perhaps it’s a habit picked up from playing side-scrolling platformers.</p>
+<p>That’s the double meaning of <em>Not Always Right</em>. “Right” can mean both “to the right” and “correct.”</p>
+<p>Maybe we don’t have to know which way is right before we set out.</p>
+<div class="pair">
+<div>
+<h4>Moving Forward with Uncertainty</h4>
+<p>I let the traveler keep switching states after she makes her choice. Even after making mine, I still feel lost at times and second-guess myself. But I can be afraid and still find the courage to take the next step.</p>
+</div>
+<a class="illustration" href="../assets/demo-02/moving-forward.gif" target="_blank" rel="noopener"><img src="../assets/demo-02/moving-forward.gif" alt="Moving Forward with Uncertainty" width="426" height="240" loading="lazy" decoding="async"></a>
+</div>
+</section>
+
+<section>
+<h2>Playtesting, Reflection &amp; Next Steps</h2>
+<h3>Evaluating the Intended Experience</h3>
+<p>In addition to debugging the game and playing it through many times myself, I asked four friends to playtest it. Three were skilled at platformers. One was less comfortable with them.</p>
+<p>Playing through the levels. One friend jokingly called the puzzles and traps “devious” but appreciated how cleverly I’d placed them. Some sections took several attempts. Getting stuck was frustrating, but finally stringing the moves together and making it through felt especially rewarding.</p>
+<p>Emotional response. One playtester described feeling torn and said the repeated shifts between the two states felt jarring. Another recalled the moment in the final level when the traveler shattered RIGHT above her head. She said she couldn’t help blurting out “Wow!”</p>
+<p>I found this early feedback encouraging. Still, most of the group knew their way around platformers. I can’t yet say how someone new to the genre would experience the same sections.</p>
+<h3>Limitations &amp; Future Development</h3>
+<p>How can I tell whether players are frustrated by a difficult move or sharing the traveler’s inner conflict? I could ask players to watch a replay of a failed attempt that stood out to them, explain what they expected to happen, and say what they’d change on their next try. This would help me tell whether they misunderstood a rule, couldn’t execute a move as intended, or felt at a loss when the traveler switched states.</p>
+<p>Does switching still feel jarring once players have mastered a section? I could ask the same player twice, first when they encounter a section and again when they can clear it comfortably. Once they know exactly where they’ll land, do they still feel a loss of control when the same inputs suddenly produce different results in midair?</p>
+<p>I plan to refine the sound effects and visuals, then invite players with a wider range of platforming experience to playtest the game. I’ll use those sessions to explore these questions and guide further revisions.</p>
+</section>
+</article>
+<script src="../demo-02.js" defer></script>
+<nav class="project-nav" aria-label="Project navigation"><a href="../index.html#work">← All projects</a><a href="demo-03.html">Next · Demo 03 →</a></nav></main>
   <footer class="frame footer"><span>Game Design Portfolio</span><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>
