@@ -73,6 +73,26 @@
 }
 .game-intro .fact { font: 1rem/1.52 var(--sans); }
 .fact span { display: block; color: var(--heading); font-weight: 600; }
+.gameplay { width: 100%; min-width: 0; }
+.game-video { display: grid; align-items: center; aspect-ratio: 697 / 464; }
+.game-video a { display: block; position: relative; color: var(--heading); }
+.game-video a:is(:hover, :focus-visible) { color: var(--warm); }
+.play-icon {
+  position: absolute;
+  left: 5%;
+  bottom: 8%;
+  width: clamp(46px, 4.5vw, 60px);
+  filter: drop-shadow(0 2px 6px #0005);
+}
+.game-video iframe { display: block; border: 0; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.youtube-link {
+  display: block;
+  width: fit-content;
+  margin: 10px 0 0 auto;
+  font: 600 1rem/1.5 var(--sans);
+  color: var(--heading);
+}
+.youtube-link:hover { color: var(--warm); }
 .illustration { display: block; cursor: zoom-in; }
 .illustration:hover { outline: 2px solid var(--heading); outline-offset: 3px; }
 .diagram { max-width: 1060px; background: white; border: 1px solid var(--line); padding: clamp(6px, 1.4vw, 20px); margin: 20px auto 26px; }
@@ -128,7 +148,7 @@
 
 @media (max-width: 1000px) {
   .game-intro, .in-play { grid-template-columns: 1fr; gap: 24px; }
-  .game-intro .illustration { width: min(100%, 600px); justify-self: center; }
+  .gameplay { max-width: 697px; justify-self: center; }
   .in-play .illustration { width: min(100%, 480px); justify-self: center; }
 }
 

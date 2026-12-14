@@ -28,13 +28,18 @@ h1 { font-size: clamp(3rem, 8.6vw, 8rem); line-height: .94; letter-spacing: -.07
 .section-head { border-top: 1px solid var(--ink); padding: 1rem 0; }
 .section-head h2 { font-size: 1.45rem; }
 .section-head span, .card p, .footer, .back, .draft { color: var(--muted); }
-/* Match the two landscape covers' original proportions at the same height. */
-.gallery { display: grid; grid-template-columns: minmax(0, 1.803fr) minmax(0, 1.502fr); gap: 2rem 1.25rem; }
-.card:first-child { grid-column: 1 / -1; }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.75rem); }
+.card a { display: block; }
 .cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: #d4e8e0; }
 .card img.cover { aspect-ratio: auto; height: auto; }
-.cover-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1vw; }
-.cover-strip img { aspect-ratio: 3 / 4; object-fit: contain; }
+/* At equal height the two uncut portraits are 25/36 and 27/36 wide. */
+.cover-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 25fr) minmax(0, 27fr);
+  gap: 0;
+  aspect-ratio: 52 / 36;
+}
+.cover-strip img { height: 100%; min-width: 0; }
 .placeholder { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: clamp(.85rem, 3vw, 2rem); color: #15352e; }
 .placeholder span { font-size: clamp(3.8rem, 13vw, 12rem); line-height: .8; letter-spacing: -.09em; font-weight: 750; }
 .placeholder small { font-size: .72rem; letter-spacing: .12em; text-align: right; }
@@ -62,7 +67,7 @@ figcaption { color: var(--muted); margin-top: .35rem; }
 .project-nav, .footer { border-top: 1px solid var(--line); margin-top: 3rem; padding: 1rem 0 1.5rem; flex-wrap: wrap; }
 
 @media (max-width: 600px) {
-  .intro, .gallery { grid-template-columns: 1fr; gap: 1.5rem; }
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; }
   .card:first-child .placeholder { aspect-ratio: 16 / 9; }
   .top nav { gap: .85rem; }
 }
