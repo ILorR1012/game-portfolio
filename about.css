@@ -1,0 +1,59 @@
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding-block: clamp(3.5rem, 9vh, 8rem);
+}
+
+.about {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+
+.about h1 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(2.625rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  color: var(--teal);
+}
+
+.bio {
+  display: grid;
+  gap: 1.25em;
+  font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.bio p:first-child {
+  font-size: 1.2em;
+  font-weight: 550;
+  line-height: 1.38;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.bio em { white-space: nowrap; }
+
+.bio p:last-of-type {
+  color: var(--teal);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@media (max-width: 54rem) {
+  .bio { font-size: clamp(1.0625rem, 3vw, 1.25rem); }
+}
+
+@media (max-width: 26rem) {
+  .top { flex-direction: column; align-items: start; }
+  .top nav { gap: 1.6rem; font-size: .95rem; }
+}
