@@ -63,6 +63,15 @@
 .jam-info { font: 1.06rem/1.55 var(--sans); }
 .jam-info .date { color: var(--muted); margin-top: 18px; }
 .jam-info .genre { color: var(--accent); font: italic 1.35em/1.4 Georgia, serif; margin-top: 6px; }
+.jam-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .4em 1.1em;
+  margin: 1.15em 0 0;
+  font-size: 1rem;
+}
+.jam-facts dt { color: var(--teal); font-weight: 600; }
+.jam-facts dd { margin: 0; text-wrap: pretty; }
 .jam-links {
   display: flex;
   flex-wrap: wrap;
