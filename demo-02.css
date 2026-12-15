@@ -103,6 +103,14 @@
   border-left: 16px solid var(--heading);
 }
 .game-video a:hover::before { background: #244e73; }
+.youtube-link {
+  display: block;
+  width: fit-content;
+  margin: 10px 0 0 auto;
+  font: 600 1rem/1.5 "Segoe UI", Arial, sans-serif;
+  color: var(--heading);
+}
+.youtube-link:hover { color: var(--warm); }
 .game-links {
   display: flex;
   align-items: center;

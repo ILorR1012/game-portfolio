@@ -89,7 +89,15 @@
   border-radius: 5px;
 }
 .jam-links .store:hover { background: var(--accent); }
-.credit-link { font-size: .94rem; color: var(--muted); margin-top: 14px; }
+.gameplay { width: 100%; min-width: 0; }
+.youtube-link {
+  display: block;
+  width: fit-content;
+  margin: 10px 0 0 auto;
+  font: 600 1rem/1.5 var(--sans);
+  color: var(--teal);
+}
+.youtube-link:hover { color: var(--accent); }
 .game-video { width: 100%; aspect-ratio: 16 / 9; display: grid; align-items: center; }
 .game-video > a { position: relative; display: block; color: var(--play); }
 .game-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
@@ -176,7 +184,7 @@
   .jam h1 { font-size: clamp(34px, 6.7vw, 48px); }
   .jam-info .date { margin-top: 12px; }
   .jam-links { margin-top: 21px; }
-  .game-video { max-width: 740px; justify-self: center; }
+  .gameplay { max-width: 740px; justify-self: center; }
 }
 
 @media (max-width: 650px) {

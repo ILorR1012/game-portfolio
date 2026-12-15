@@ -1,0 +1,104 @@
+.resume {
+  width: min(100%, 58rem);
+  margin-inline: auto;
+}
+
+.resume header, .resume-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.resume header {
+  justify-content: space-between;
+  margin-block: clamp(1.6rem, 3vw, 3rem);
+}
+
+.resume h1 {
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.resume-actions a {
+  font-weight: 600;
+  color: var(--teal);
+  padding-block: .6em;
+}
+
+.resume-actions [download] {
+  padding-inline: 1.1em;
+  border-radius: 5px;
+  color: white;
+  background: var(--teal);
+  text-decoration: none;
+}
+
+.resume-actions a:hover { color: var(--ink); }
+.resume-actions [download]:hover { background: var(--ink); color: white; }
+
+.resume-page {
+  margin: 0 0 1.5rem;
+  padding: clamp(1.1rem, 5vw, 4.5rem);
+  background: white;
+  color: #202c36;
+  font: 1rem/1.48 Calibri, "Segoe UI", sans-serif;
+  outline: 1px solid #10212f1f;
+  box-shadow: 0 2px 12px #08192710;
+}
+
+.resume-page a { color: #0a647c; text-underline-offset: .14em; }
+.resume-page a:hover { color: var(--ink); }
+.cv-name, .cv-entry, .cv-qual, .resume-page address, .cv-footer, .scores {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .1em .8em;
+}
+.cv-name h2 { font-size: 2.1em; line-height: 1.12; }
+.resume-page address {
+  margin: .5em 0 0;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+.resume-page h3 {
+  font-size: 1.16em;
+  margin: 1.6em 0 .65em;
+  line-height: 1.2;
+}
+.cv-entry h4 { font-size: 1.06em; margin: 0; }
+.cv-entry h4 span { font-size: .94em; font-weight: 400; margin-left: .65em; }
+.cv-entry p, .cv-qual p + p, .cv-name p, .cv-footer,
+.cv-entry h4 span, .resume-page address { color: #445565; }
+.resume-page ul { margin: .25em 0 0; padding-left: 1.2em; }
+.resume-page li + li { margin-top: .24em; }
+.cv-entry + p + .cv-entry, .resume-page ul + .cv-entry { margin-top: 1em; }
+.resume-page section:first-child h3 { margin-top: 0; }
+.resume-page dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .35em 1.5em;
+  margin: 0;
+}
+.resume-page dt { font-weight: 700; }
+.resume-page dd { margin: 0; }
+.cv-footer { margin-top: 3rem; font-size: .87em; white-space: pre-wrap; }
+
+@media (max-width: 52rem) {
+  .cv-entry, .cv-qual, .cv-name { flex-direction: column; }
+  .cv-entry p { font-size: .93em; margin-bottom: .25em; }
+  .resume-page address, .scores { justify-content: flex-start; gap: .3em 1em; }
+  .resume-page address a { width: 100%; }
+  .cv-entry h4 span { display: block; margin-left: 0; }
+}
+
+@media (max-width: 40rem) {
+  .resume-actions { gap: 1rem; font-size: .94rem; }
+  .resume-page { margin-bottom: 1rem; line-height: 1.52; }
+  .resume-page dl { display: block; }
+  .resume-page dt:not(:first-child) { margin-top: .8em; }
+  .cv-footer { display: none; }
+  .resume-page li + li { margin-top: .55em; }
+}
