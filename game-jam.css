@@ -1,0 +1,185 @@
+:root {
+  --paper: #f0f8fc;
+  --ink: #243649;
+  --muted: #475f76;
+  --teal: #264e91;
+  --line: #bbd2e3;
+  --accent: #93431d;
+  --button: #244d97;
+  --button-text: #fff;
+  --play: #244d97;
+  --sans: "Segoe UI", Arial, sans-serif;
+  --section: clamp(42px, 4.6vw, 72px);
+  --gap: clamp(32px, 4vw, 64px);
+  --small-gap: clamp(12px, 1.25vw, 20px);
+}
+
+:root:has(.colorwake) {
+  color-scheme: dark;
+  --paper: #0c0e1c;
+  --ink: #e2e6f2;
+  --muted: #b1bdd2;
+  --teal: #bdcaff;
+  --line: #333951;
+  --accent: #a0e5ce;
+  --button: #b2c7ff;
+  --button-text: #0b1329;
+  --play: #33457c;
+}
+
+.frame { width: min(89.5%, 1260px); }
+.top { border-color: var(--line); font-size: 15px; }
+.project-nav { margin-top: 0; }
+.footer { margin-top: 1rem; }
+.jam { font: clamp(17px, 1.24vw, 19px)/1.6 Georgia, "Times New Roman", serif; }
+.jam :is(h1, h2) {
+  font-family: var(--sans);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -.025em;
+  color: var(--teal);
+  text-wrap: balance;
+}
+.jam h1 { font-size: clamp(38px, 3.85vw, 58px); letter-spacing: -.04em; }
+.colorwake h1 { color: #f4f6ff; }
+.jam h2 { font-size: clamp(32px, 3vw, 44px); margin-bottom: 24px; }
+.jam :is(p, li) { text-wrap: pretty; }
+.jam p + p { margin-top: .83em; }
+.jam section { border-top: 1px solid var(--line); padding-block: var(--section); }
+.jam figure { margin: 0; }
+.jam figcaption { font: 1rem/1.5 var(--sans); margin-top: 12px; text-align: center; }
+.illustration { display: block; min-width: 0; cursor: zoom-in; }
+.illustration:hover { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+.jam-intro, .walkthrough, .elements-demo, .work {
+  display: grid;
+  align-items: center;
+  gap: var(--gap);
+}
+.jam-intro {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  padding-block: var(--section);
+}
+.jam-info { font: 1.06rem/1.55 var(--sans); }
+.jam-info .date { color: var(--muted); margin-top: 18px; }
+.jam-info .genre { color: var(--accent); font: italic 1.35em/1.4 Georgia, serif; margin-top: 6px; }
+.jam-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.jam-links .store {
+  background: var(--button);
+  color: var(--button-text);
+  padding: .68em 1.15em;
+  text-decoration: none;
+  border-radius: 5px;
+}
+.jam-links .store:hover { background: var(--accent); }
+.credit-link { font-size: .94rem; color: var(--muted); margin-top: 14px; }
+.game-video { width: 100%; aspect-ratio: 16 / 9; display: grid; align-items: center; }
+.game-video > a { position: relative; display: block; color: var(--play); }
+.game-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.play-icon {
+  position: absolute;
+  width: clamp(44px, 4.4vw, 60px);
+  filter: drop-shadow(0 2px 6px #0006);
+}
+.survival .play-icon { bottom: 46%; left: 5%; }
+.colorwake .play-icon { bottom: 8%; right: 5%; }
+.game-video a:is(:focus-visible, :hover) .play-icon { transform: scale(1.09); }
+
+/* Save As...Survival */
+.walkthrough { grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
+.walkthrough p + p { margin-top: .6em; }
+.stills, .plans { display: grid; gap: var(--small-gap); }
+.stills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mechanic, .credits {
+  display: grid;
+  grid-template-columns: clamp(175px, 19vw, 232px) 1fr;
+  gap: 16px var(--small-gap);
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.mechanic h2, .credits h2 { color: var(--accent); font-size: 1.28em; line-height: 1.3; margin: 0; }
+.credits p { font: 1rem/1.62 var(--sans); }
+.credits p + p { margin-top: .25em; }
+.credits span { display: inline-block; min-width: 7.25em; color: var(--teal); }
+.work {
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 28vw, 390px);
+  grid-template-areas: "copy sketch" "note sketch";
+  align-items: start;
+  row-gap: .83em;
+  grid-template-rows: max-content 1fr;
+}
+.work-copy { grid-area: copy; }
+.work figure { grid-area: sketch; }
+.work > p { grid-area: note; }
+
+/* Colorwake */
+.elements-demo {
+  margin-block: 32px;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+}
+.elements ul { padding: 0; margin: 1em 0 0; list-style: none; }
+.elements li { position: relative; padding-left: 1.25em; }
+.elements li + li { margin-top: .5em; }
+.elements li::before {
+  content: "";
+  position: absolute;
+  top: .56em;
+  left: 0;
+  width: .52em;
+  height: .52em;
+  background: var(--key);
+}
+.elements li span { color: var(--key); }
+.heat { --key: #ff999b; }
+.water { --key: #92c4ff; }
+.plants { --key: #91e3ad; }
+.elements figure { margin-block: 30px; }
+.plans { grid-template-columns: 1.463fr 1.998fr; }
+
+@media (max-width: 1120px) {
+  .walkthrough, .elements-demo { grid-template-columns: 1fr; gap: 26px; }
+  .elements-demo .illustration { width: min(100%, 780px); justify-self: center; }
+}
+
+@media (max-width: 1050px) {
+  .frame { width: 91%; }
+  .jam-intro { gap: 24px; }
+  .jam h1 { font-size: clamp(34px, 4.2vw, 44px); }
+  .jam-links { gap: 12px 18px; }
+}
+
+@media (max-width: 980px) {
+  .work { grid-template-columns: 1fr; grid-template-areas: "copy" "sketch" "note"; gap: 24px; }
+  .work figure { width: min(100%, 460px); justify-self: center; }
+}
+
+@media (max-width: 850px) {
+  .jam-intro, .mechanic, .credits { grid-template-columns: 1fr; }
+  .jam h1 { font-size: clamp(34px, 6.7vw, 48px); }
+  .jam-info .date { margin-top: 12px; }
+  .jam-links { margin-top: 21px; }
+  .game-video { max-width: 740px; justify-self: center; }
+}
+
+@media (max-width: 650px) {
+  .frame { width: calc(100% - 40px); }
+  .top { gap: 10px 18px; }
+  .jam-intro, .jam section { padding-block: 36px; }
+  .jam-info { font-size: 1rem; }
+  .jam h1 { font-size: clamp(30px, 9vw, 44px); }
+  .jam h2 { margin-bottom: 18px; }
+  .mechanic h2, .credits h2 { margin: 0; }
+  .stills, .plans { grid-template-columns: minmax(0, 1fr); }
+  .credits p + p { margin-top: .6em; }
+  .credits span { min-width: 0; }
+  .elements-demo { margin-block: 24px; }
+}
