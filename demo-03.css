@@ -73,6 +73,17 @@
 }
 .game-intro .fact { font: 1rem/1.52 var(--sans); }
 .fact span { display: block; color: var(--heading); font-weight: 600; }
+.play-demo {
+  display: inline-block;
+  margin-top: 20px;
+  padding: .7em 1.15em;
+  border-radius: 5px;
+  background: var(--heading);
+  color: white;
+  text-decoration: none;
+  font: 600 1rem/1.45 var(--sans);
+}
+.play-demo:hover { background: var(--warm); color: white; }
 .gameplay { width: 100%; min-width: 0; }
 .game-video { display: grid; align-items: center; aspect-ratio: 697 / 464; }
 .game-video a { display: block; position: relative; color: var(--heading); }
