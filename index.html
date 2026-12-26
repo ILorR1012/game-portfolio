@@ -358,124 +358,103 @@ footer a:hover{background:var(--mark)}
 }
 </style>
 <style>
-.portrait{position:relative;min-width:0;min-height:0;isolation:isolate;container-type:inline-size;color:var(--blue)}
-.desk{position:absolute;inset:0}
-.desk button,#viewer button{appearance:none;padding:0;margin:0;border:0;color:inherit;font:inherit;background:transparent;cursor:pointer;touch-action:manipulation}
-.desk a{touch-action:none;-webkit-user-drag:none}
-.desk a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.desk {
-  container-type: size;
-  isolation: isolate;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
+.portrait {
+  position:relative;min-width:0;aspect-ratio:auto;isolation:isolate;container-type:inline-size;
+  color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
 }
-.desk .desk-print {
-  position: absolute;
-  display: block;
-  margin: 0;
-  left: var(--drag-x, var(--x));
-  top: var(--drag-y, var(--y));
-  width: var(--w);
-  padding: clamp(3px, 1.15cqw, 6px);
-  height: auto;
-  line-height: 0;
-  border: 0;
-  border-radius: 0;
-  background: #fffef9;
-  box-shadow: 0 1px 2px #0f111f27, 0 4px 9px #16182c24;
-  transform: translate(-50%, -50%) rotate(var(--r));
-  transition: transform .22s ease-out, box-shadow .22s;
-  cursor: grab;
-  touch-action: none;
+.portrait button {
+  display:grid;place-items:center;color:inherit;cursor:pointer;
+  padding:0;border:0;border-radius:0;background:none;appearance:none;
+  touch-action:manipulation
 }
-.desk .desk-print img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  pointer-events: none;
-  -webkit-user-drag: none;
+.portrait button:focus-visible {outline:2px solid var(--blue);outline-offset:1px}
+.sr-photo {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.prints {
+  position:relative;isolation:isolate;
+  touch-action:pan-y pinch-zoom
 }
-.desk .desk-print:nth-child(1) { --x: 44%; --y: 44.5%; --w: 54%; --r: -4deg }
-.desk .desk-print:nth-child(2) { --x: 26%; --y: 81%; --w: 45%; --r: 6deg }
-.desk .desk-print:nth-child(3) { --x: 25%; --y: 21%; --w: 40%; --r: -9deg }
-.desk .desk-print:nth-child(4) { --x: 72%; --y: 23%; --w: 46%; --r: 8deg }
-.desk .desk-print:nth-child(5) { --x: 74%; --y: 69%; --w: 42%; --r: 6deg }
-@container (min-aspect-ratio: 5/4) {
-  .desk .desk-print:nth-child(1) { --x: 48%; --y: 49%; --w: 44%; --r: -4deg }
-  .desk .desk-print:nth-child(2) { --x: 22%; --y: 77%; --w: 36%; --r: 6deg }
-  .desk .desk-print:nth-child(3) { --x: 22%; --y: 25%; --w: 34%; --r: -8deg }
-  .desk .desk-print:nth-child(4) { --x: 76%; --y: 26%; --w: 37%; --r: 7deg }
-  .desk .desk-print:nth-child(5) { --x: 74%; --y: 73%; --w: 35%; --r: -7deg }
+.print {
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
 }
+.print img {position:absolute;object-fit:contain;pointer-events:none}
+.transport {display:flex;align-items:center;gap:6px;margin-top:10px;min-height:42px}
+.transport > button {width:40px;height:40px;flex:none}
+.transport .next {margin-right:-8px}
+.previous svg {transform:rotate(180deg)}
+.position {font-size:clamp(14px,3.5cqw,17px);letter-spacing:-.01em;white-space:nowrap}
+.picker {display:flex;flex:1;gap:4px;padding-inline:3%;align-items:center}
+.picker button {flex:1;height:40px;position:relative;min-width:0}
+.picker button::after {content:'';background:var(--blue);opacity:.22;height:3px;width:100%}
+.picker button[aria-current="true"]::after {opacity:1}
 @media (hover:hover) {
-  .desk .desk-print:hover {
-    transform: translate(-50%, -52%) rotate(var(--r)) scale(1.018);
-    box-shadow: 0 1px 3px #0f111f2e, 0 8px 16px #16182c30;
-  }
+  .transport > button:hover {background:var(--mark)}
+  .picker button:hover::after {opacity:.65}
 }
-.desk .desk-print.is-moving {
-  transform: translate(-50%, -50%) rotate(calc(var(--r) * .45)) scale(1.025);
-  box-shadow: 0 1px 4px #16182c24, 0 10px 20px #16182c38;
-  cursor: grabbing;
+.portrait[data-view="deck"] .prints {
+  width:108%;margin-left:-5%;aspect-ratio:1.22;
 }
-.desk .desk-reset {
-  position: absolute;
-  bottom: -5px;
-  right: -5px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  background: none;
-  cursor: pointer;
-  color: var(--blue);
+.portrait[data-view="deck"] .print {
+  transition:transform .32s cubic-bezier(.21,.74,.24,1);
+  transform-origin:50% 53%
 }
-.desk .desk-reset[hidden] { display:none }
-.desk .desk-reset svg {
-  width: 26px;
-  height: 26px;
-  padding: 4px;
-  background: var(--paper, #cbcbcb);
+.portrait[data-view="deck"] .print img {
+  width:94%;height:auto;box-sizing:content-box;border:1.2cqw solid #fdfcf8;
+  box-shadow:0 2px 4px #11192b22,0 7px 14px #11192b1c
 }
-.desk .desk-reset:hover svg, .desk .desk-reset:focus-visible svg { background: var(--mark) }
-.desk button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
-@media (prefers-reduced-motion: reduce) {
-  .desk .desk-print { transition: none }
+.portrait[data-view="deck"] [data-depth="0"] {z-index:5;transform:rotate(-1.5deg)}
+.portrait[data-view="deck"] [data-depth="1"] {z-index:4;transform:translate(.65%,.2%) rotate(3.45deg)}
+.portrait[data-view="deck"] [data-depth="2"] {z-index:3;transform:translate(-1.6%,-.2%) rotate(-4.4deg)}
+.portrait[data-view="deck"] [data-depth="3"] {z-index:2;transform:translate(-.45%,-.25%) rotate(5deg)}
+.portrait[data-view="deck"] [data-depth="4"] {z-index:1;transform:translate(-.8%,.4%) rotate(1deg)}
+.portrait[data-view="deck"] .flip {display:block;position:absolute;inset:0;width:100%;height:100%;z-index:8;touch-action:pan-y pinch-zoom}
+@media (min-width:601px) {
+  .portrait[data-view="deck"] + .bio {position:relative;inset-inline-start:clamp(11px,1vw,13px)}
 }
-#viewer:not([open]){display:none}
-.readout button{display:grid;place-items:center;width:44px;height:40px;font:500 24px/1 'Arial',sans-serif}
-.readout span{white-space:nowrap}
-#viewer{border:0;padding:0;max-width:96vw;max-height:98dvh;background:transparent;color:white;margin:auto;overflow:visible}
-#viewer::backdrop{background:#060d23ed}
-body:has(#viewer[open]){overflow:hidden}
-#viewer img{display:block;margin:auto;object-fit:contain;width:auto;height:auto;max-width:92vw;max-height:calc(94dvh - 95px)}
-#viewer .close{position:absolute;right:0;top:-44px;width:44px;height:44px;color:white;font:400 30px/1 var(--sans)}
-.readout{display:flex;justify-content:center;align-items:center;gap:1em;height:47px;font:600 16px/1 var(--sans)}
-#viewer button:is(:hover,:focus-visible){color:var(--mark);outline-color:white}
+@media (max-width:600px) {
+  .portrait[data-view="deck"] .prints {width:102%;margin-left:-1%}
+  .portrait[data-view="deck"] [data-depth="1"] {transform:translate(1%,.2%) rotate(3.5deg)}
+  .portrait[data-view="deck"] [data-depth="2"] {transform:translate(-1%,-.2%) rotate(-4.5deg)}
+  .portrait[data-view="deck"] [data-depth="3"] {transform:rotate(5deg)}
+}
+@container (max-width:365px) {
+  .transport {gap:2px}
+  .transport > button {width:35px}
+  .picker {padding-inline:2%;gap:3px}
+  .transport .next {margin-right:-5px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .portrait .print, .portrait .picker button {transition:none!important}
+}
+@media (forced-colors:active) {
+  .picker button[aria-current="true"] {outline:2px solid ButtonText}
+}
 </style>
 </head><body id="top"><a class="skip" href="#work">Skip to games</a>
 <main id="main">
 <div class="opening"><section class="wrap intro" aria-labelledby="name">
-<div class="portrait">
-  <div class="desk" role="group" aria-label="Personal photos">
-    <a class="desk-print" href="assets/about/ruxin-zheng-1440.webp" draggable="false" aria-label="Enlarge photo 1. Ruxin Zheng at sunset" style="z-index:5">
-      <img src="assets/home-previews/sunset.webp" width="1440" height="1080" alt="Ruxin Zheng at sunset" draggable="false" fetchpriority="high">
-    </a>
-    <a class="desk-print" href="assets/about/ukulele.jpg" draggable="false" aria-label="Enlarge photo 2. Playing the ukulele" style="z-index:4">
-      <img src="assets/home-previews/ukulele.webp" width="1178" height="665" alt="Playing the ukulele" draggable="false">
-    </a>
-    <a class="desk-print" href="assets/about/dunes.jpg" draggable="false" aria-label="Enlarge photo 3. On the sand dunes as a child" style="z-index:3">
-      <img src="assets/home-previews/dunes.webp" width="1024" height="768" alt="On the sand dunes as a child" draggable="false">
-    </a>
-    <a class="desk-print" href="assets/about/open-house.jpg" draggable="false" aria-label="Enlarge photo 4. At the ByteDance Open House" style="z-index:2">
-      <img src="assets/home-previews/open-house.webp" width="1366" height="911" alt="At the ByteDance Open House" draggable="false">
-    </a>
-    <a class="desk-print" href="assets/about/graduation.jpg" draggable="false" aria-label="Enlarge photo 5. Holding flowers at graduation" style="z-index:1">
-      <img src="assets/home-previews/graduation.webp" width="1536" height="1152" alt="Holding flowers at graduation" draggable="false">
-    </a>
+<div class="portrait" role="region" aria-label="Personal photos" aria-roledescription="carousel" data-view="deck">
+  <div class="prints">
+    <div class="print" data-depth="0" aria-hidden="false" role="group" aria-roledescription="slide" aria-label="1 of 5"><img src="assets/about/ruxin-zheng-1440.webp" alt="Ruxin Zheng at sunset" width="1440" height="1080" draggable="false" fetchpriority="high"></div>
+    <div class="print" data-depth="1" aria-hidden="true" role="group" aria-roledescription="slide" aria-label="2 of 5"><img src="assets/about/ukulele.jpg" alt="Playing the ukulele" width="1178" height="665" draggable="false" decoding="async"></div>
+    <div class="print" data-depth="2" aria-hidden="true" role="group" aria-roledescription="slide" aria-label="3 of 5"><img src="assets/about/dunes.jpg" alt="On the sand dunes as a child" width="1024" height="768" draggable="false" decoding="async"></div>
+    <div class="print" data-depth="3" aria-hidden="true" role="group" aria-roledescription="slide" aria-label="4 of 5"><img src="assets/about/open-house.jpg" alt="At the ByteDance Open House" width="1366" height="911" draggable="false" decoding="async"></div>
+    <div class="print" data-depth="4" aria-hidden="true" role="group" aria-roledescription="slide" aria-label="5 of 5"><img src="assets/about/graduation.jpg" alt="Holding flowers at graduation" width="1536" height="1152" draggable="false" decoding="async"></div>
+    <button type="button" class="flip" aria-label="Turn to the next photo"></button>
   </div>
+  <div class="transport">
+    <span class="position" aria-hidden="true"><span class="current">01</span> / 05</span>
+    <div class="picker" role="group" aria-label="Choose a photo">
+      <button type="button" aria-label="Show photo 1, Ruxin Zheng at sunset" aria-current="true"></button>
+      <button type="button" aria-label="Show photo 2, Playing the ukulele" aria-current="false"></button>
+      <button type="button" aria-label="Show photo 3, On the sand dunes as a child" aria-current="false"></button>
+      <button type="button" aria-label="Show photo 4, At the ByteDance Open House" aria-current="false"></button>
+      <button type="button" aria-label="Show photo 5, Holding flowers at graduation" aria-current="false"></button>
+    </div>
+    <button type="button" class="previous" aria-label="Previous photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12H21M13 4L21 12L13 20"/></svg></button>
+    <button type="button" class="next" aria-label="Next photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12H21M13 4L21 12L13 20"/></svg></button>
+  </div>
+  <span class="sr-photo" aria-live="polite" aria-atomic="true"></span>
 </div>
 <div class="bio"><div class="identity"><h1 id="name">Ruxin <wbr><span>Zheng</span></h1><p class="role">Game Designer</p></div>
 <div class="profile"><p class="about-copy"><span>I start with a feeling I want to share, then design and test rules that let players experience it through their own actions.</span></p>
@@ -565,170 +544,73 @@ body:has(#viewer[open]){overflow:hidden}
 </article>
 </section></main>
 <footer class="wrap"><span>Ruxin Zheng</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
-<dialog id="viewer" aria-label="Photo viewer">
-  <button type="button" class="close" aria-label="Close photo" autofocus>×</button>
-  <img alt="">
-  <div class="readout">
-    <button type="button" aria-label="Previous photo">←</button>
-    <span aria-live="polite" aria-atomic="true"></span>
-    <button type="button" aria-label="Next photo">→</button>
-  </div>
-</dialog>
 <script>
 (() => {
-'use strict';
-const root = document.querySelector('.desk');
-const viewer = document.getElementById('viewer');
-if (!root || typeof viewer?.showModal !== 'function') return;
-const photos = [...root.querySelectorAll('.desk-print img')];
-const image = viewer.querySelector('img');
-const count = viewer.querySelector('.readout span');
-const [previous, next] = viewer.querySelectorAll('.readout button');
-let current = 0;
-function enlarge(n) {
-  current = (n + photos.length) % photos.length;
-  const photo = photos[current];
-  image.alt = photo.alt;
-  image.src = photo.closest('a').href;
-  count.textContent = String(current+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
-  if (!viewer.open) viewer.showModal();
-  if (image.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    image.animate([{opacity:.5, transform:'scale(.975)'}, {opacity:1,transform:'scale(1)'}],
-      {duration:210,easing:'ease-out'});
+  'use strict';
+  const root = document.querySelector('.portrait');
+  const stage = root.querySelector('.prints');
+  const prints = [...root.querySelectorAll('.print')];
+  const picks = [...root.querySelectorAll('.picker button')];
+  const count = root.querySelector('.current');
+  const status = root.querySelector('.sr-photo');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const total = prints.length;
+  const wrap = n => (n % total + total) % total;
+  let current = 0, turn, pointer;
+  function show(target) {
+    const before = current;
+    current = wrap(target);
+    if (turn) turn.cancel();
+    if (typeof stage.animate === 'function' && before !== current && !reduced.matches) {
+      const backwards = wrap(current-before) > total/2;
+      const leaving = prints[backwards ? current : before];
+      // Keep the outside corner on the page while the enlarged print turns.
+      const shift = Math.min(12, 100 * stage.getBoundingClientRect().left / stage.offsetWidth);
+      const tilt = 'translate(-'+shift+'%, -5%) rotate(-9deg) scale(.90)';
+      turn = leaving.animate([
+        {transform:'rotate(-1.5deg)', zIndex:7},
+        {transform:tilt,zIndex:7,offset:.42},
+        {transform:tilt,zIndex:1,offset:.43},
+        {transform:'translate(-.8%,.4%) rotate(1deg)',zIndex:1}
+      ],{duration:370,easing:'ease-in-out',direction:backwards?'reverse':'normal'});
+    }
+    prints.forEach((print,i) => {
+      print.dataset.depth = wrap(i-current);
+      print.setAttribute('aria-hidden',String(i!==current));
+      picks[i].setAttribute('aria-current',String(i===current));
+    });
+    count.textContent = String(current+1).padStart(2,'0');
+    status.textContent = (current+1)+' of '+total+'. '+prints[current].querySelector('img').alt;
   }
-}
-viewer.querySelector('.close').onclick = () => viewer.close();
-previous.onclick = () => enlarge(current-1);
-next.onclick = () => enlarge(current+1);
-viewer.addEventListener('click', e => {if (e.target === viewer) viewer.close();});
-viewer.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  e.preventDefault();
-  enlarge(current + (e.key === 'ArrowLeft' ? -1 : 1));
-});
-let swipe;
-image.addEventListener('touchstart', e => {
-  swipe = e.touches.length === 1 ? e.touches[0] : null;
-}, {passive:true});
-image.addEventListener('touchend', e => {
-  if (!swipe) return;
-  const dx = e.changedTouches[0].clientX - swipe.clientX;
-  const dy = e.changedTouches[0].clientY - swipe.clientY;
-  swipe = null;
-  if (Math.abs(dx) > Math.max(48, Math.abs(dy)*1.25)) enlarge(current-Math.sign(dx));
-}, {passive:true});
-
-function mountDesk(root, enlarge) {
-  const cards = [];
-  const reset = document.createElement('button');
-  reset.className = 'desk-reset';
-  reset.type = 'button';
-  reset.hidden = true;
-  reset.title = 'Reset positions';
-  reset.setAttribute('aria-label', reset.title);
-  reset.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v5h5M3.2 8a7 7 0 1 1 .4 5"/></svg>';
-  let z = photos.length;
-  const settle = (card, i) => {
-    card.style.removeProperty('--drag-x');
-    card.style.removeProperty('--drag-y');
-    card.style.zIndex = photos.length - i;
-  };
-  const raise = card => {
-    card.style.zIndex = ++z;
-    reset.style.zIndex = z + 1;
-    reset.hidden = false;
-  };
-  function position(card, x, y, box) {
-    if (!box.width || !box.height) return;
-    const bound = (v, edge, total) => Math.min(total - edge, Math.max(edge, v)) / total * 100 + '%';
-    const a = parseFloat(getComputedStyle(card).getPropertyValue('--r')) * Math.PI / 180;
-    const sin = Math.abs(Math.sin(a)), cos = Math.cos(a);
-    const w = card.offsetWidth, h = card.offsetHeight;
-    card.style.setProperty('--drag-x', bound(x, (cos*w + sin*h) / 2, box.width));
-    card.style.setProperty('--drag-y', bound(y, (cos*h + sin*w) / 2, box.height));
-  }
-  root.querySelectorAll(".desk-print").forEach((card, i) => {
-    card.setAttribute("aria-haspopup", "dialog");
-    settle(card, i);
-    let start, blockClick = false;
-    card.addEventListener('pointerdown', e => {
-      if (!e.isPrimary || e.button !== 0) return;
-      blockClick = false;
-      const box = root.getBoundingClientRect();
-      const css = getComputedStyle(card);
-      start = { id: e.pointerId, x: e.clientX, y: e.clientY, cx: parseFloat(css.left), cy: parseFloat(css.top), box };
-      card.setPointerCapture(e.pointerId);
-    });
-    card.addEventListener('pointermove', e => {
-      if (!start || e.pointerId !== start.id) return;
-      const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!blockClick) {
-        if (Math.hypot(dx, dy) < 5) return;
-        blockClick = true;
-        card.classList.add('is-moving');
-        raise(card);
-      }
-      position(card, start.cx + dx, start.cy + dy, start.box);
-    });
-    const up = e => {
-      if (!start || start.id !== e.pointerId) return;
-      start = null;
-      card.classList.remove('is-moving');
-    };
-    ['pointerup','pointercancel','lostpointercapture'].forEach(type => card.addEventListener(type, up));
-    card.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      if (blockClick && e.detail) return;
-      enlarge(i);
-    });
-    card.addEventListener('keydown', e => {
-      const direction = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[e.key];
-      if (!direction || e.ctrlKey || e.altKey || e.metaKey) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const css = getComputedStyle(card);
-      const step = e.shiftKey ? 20 : 7;
-      raise(card);
-      position(card, parseFloat(css.left) + direction[0]*step, parseFloat(css.top) + direction[1]*step, root.getBoundingClientRect());
-    });
-    cards.push(card);
+  picks.forEach((button,i) => button.addEventListener('click',()=>show(i)));
+  root.querySelector('.previous').addEventListener('click',()=>show(current-1));
+  root.querySelector('.next').addEventListener('click',()=>show(current+1));
+  root.addEventListener('keydown',event => {
+    const keys = { ArrowRight:current+1,ArrowLeft:current-1,Home:0,End:total-1 };
+    if (!(event.key in keys) || event.metaKey || event.ctrlKey || event.altKey) return;
+    event.preventDefault();
+    show(keys[event.key]);
+    if (picks.includes(event.target)) picks[current].focus({preventScroll:true});
   });
-  reset.addEventListener('click', () => {
-    cards.forEach(settle);
-    z = photos.length;
-    reset.hidden = true;
-    cards[0].focus({preventScroll:true});
+  let swiped = false;
+  stage.addEventListener('pointerdown',event => {
+    if (!event.isPrimary || event.button!==0) return;
+    swiped=false;
+    pointer={id:event.pointerId,x:event.clientX,y:event.clientY};
+    event.target.setPointerCapture(event.pointerId);
   });
-  root.append(reset);
-  if (!window.ResizeObserver) return;
-  new ResizeObserver(() => {
-    const box = root.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    cards.forEach(card => {
-      if (!card.style.getPropertyValue('--drag-x')) return;
-      const css = getComputedStyle(card);
-      position(card, parseFloat(css.left), parseFloat(css.top), box);
-    });
-  }).observe(root);
-}
-mountDesk(root, enlarge);
-// Some touch browsers suppress a click immediately after a drag.
-const resetButton = root.querySelector('.desk-reset');
-let tap;
-resetButton.addEventListener('touchstart', e => {
-  tap = e.touches.length === 1 ? e.touches[0] : null;
-}, {passive:true});
-resetButton.addEventListener('touchend', e => {
-  if (!tap || !e.cancelable || e.touches.length) return;
-  const end = e.changedTouches[0];
-  if (Math.hypot(end.clientX-tap.clientX,end.clientY-tap.clientY) < 10) {
-    e.preventDefault();
-    resetButton.click();
-  }
-  tap = null;
-}, {passive:false});
+  stage.addEventListener('pointerup',event => {
+    if (event.pointerId!==pointer?.id) return;
+    const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+    pointer=null;
+    swiped = Math.abs(dx)>32 && Math.abs(dx)>Math.abs(dy)*1.25;
+    if (swiped) show(current+(dx<0?1:-1));
+  });
+  stage.addEventListener('pointercancel',() => {pointer=null});
+  root.querySelector('.flip').addEventListener('click',event => {
+    if (!swiped || event.detail===0) show(current+1);
+    swiped=false;
+  });
 })();
 </script>
 <script>
