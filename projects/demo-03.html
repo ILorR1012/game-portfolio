@@ -6,8 +6,7 @@
   <meta name="description" content="The Games We Made | Independent game design portfolio">
   <title>The Games We Made | Game Design Portfolio</title>
   <link rel="stylesheet" href="../style.css?v=61219a4fe8">
-  <link rel="stylesheet" href="../demo-03.css?v=5b47d43be4">
-  <link rel="stylesheet" href="../gdd.css?v=0eaee88017">
+  <link rel="stylesheet" href="../demo-03.css?v=65d2e9d0d1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -31,249 +30,299 @@
 </a>
 </div>
 <a class="youtube-link" href="https://youtu.be/w94xTmX0G7Y" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
-<div class="gdd-access">
-  <a class="pdf-read" href="demo-03-gdd.html">
-    <img src="../assets/demo-03/gdd/page-01.webp?v=2" alt="" width="1588" height="2246">
-    <span>Read the GDD <span aria-hidden="true">→</span><small>PDF · 7 pages</small></span>
-  </a>
-  <a class="pdf-download" href="../assets/demo-03/gdd/GDD_2_text.pdf?v=2" download>Download PDF</a>
-</div>
+
 </div>
 </header>
-
 <section>
-<h2>Inspiration &amp; Design Intent</h2>
-<p>Long before I played my first video game, my friends and I were already making up all kinds of games with everyday objects. One of them became the basis for The Games We Made.</p>
+<h2>Gameplay Overview</h2>
+<h3>Core Gameplay</h3>
+<p>On each turn, a player can change one mahjong tile before flicking their marble. Everyone shares the same track, so the change stays in place for the next player.</p>
+<figure class="shared-track">
+<a class="illustration" href="../assets/demo-03/shared-track.png" target="_blank" rel="noopener"><img src="../assets/demo-03/shared-track.png" alt="A shared mahjong track with both marbles, the start and the finish. The red outline marks the tile P2 placed on the preceding turn and the blue outline shows P1’s addition." width="2400" height="1200" loading="lazy" decoding="async"></a>
+</figure>
+<figure class="turns">
+<a class="illustration" href="../assets/demo-03/shared-turns.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/shared-turns.gif" alt="P2 adds a tile and rolls the red marble across it. On the next turn, P1 adds another tile. The blue marble comes to rest on the tile P2 placed." width="1280" height="540" loading="lazy" decoding="async"></a><figcaption>P2 lays a tile to cross a gap. On the next turn, P1 stops on that same tile to avoid losing all their Level Points to the White Dragon tile ahead.</figcaption>
+</figure>
+<h3 id="core-loop">Core Loop</h3>
+<div class="diagram loop-diagram"><div class="loop-map">
+<a class="illustration" href="../assets/demo-03/core-loop.png" target="_blank" rel="noopener"><img src="../assets/demo-03/core-loop.png" alt="Players assess the track, reshape it, flick a marble and resolve the shot. The next player inherits the new layout and marble positions." width="3600" height="576" loading="lazy" decoding="async"></a>
+<a class="note-ref" data-note="1" href="#reshape-the-track" aria-label="Note 1 · Reshape the track"></a>
+<a class="note-ref" data-note="2" href="#flick-the-marble" aria-label="Note 2 · Flick your marble"></a>
+</div></div>
+<p class="loop-note" id="reshape-the-track" tabindex="-1"><span class="term" data-note="1">Reshape the track</span> Players can change at most one tile per turn. They can draw a new tile and add it to the track, or they can flip an existing tile, stand it on edge, or remove it. Only tiles lying flat and face up can trigger effects.</p>
+<p class="loop-note" id="flick-the-marble" tabindex="-1"><span class="term" data-note="2">Flick your marble</span> Click and hold your marble, then drag away from your target. Pull back farther for a stronger shot. Release to shoot. If your marble falls off the track, you keep your Level Points and your marble respawns at the start on your next turn.<br>
+Skipping a shot ends your turn. You can skip shots on consecutive turns.</p>
+<h3>Game Flow</h3>
+<a class="illustration diagram" href="../assets/demo-03/game-flow.png" target="_blank" rel="noopener"><img src="../assets/demo-03/game-flow.png" alt="Players choose a level and take turns. Match Points carry over until someone reaches 300. The Level Editor adds saved, playable levels to the level pool." width="3600" height="1332" loading="lazy" decoding="async"></a>
+<h4>Turns and Rounds</h4>
+<p>Each track counts as one level. Each player controls one marble. A turn is one player’s chance to act. A round ends once everyone has taken a turn.</p>
+<h4>Level Results</h4>
+<p>Players earn Level Points through tile effects. At the end of the level, the following rules determine how many of those points each player banks as Match Points.</p>
+<ul class="results">
+<li><span class="key-rule">Someone finishes.</span> At the end of that round, everyone who crossed the finish line banks their Level Points in full as Match Points. Everyone else earns 0 Match Points for that level.</li>
+<li><span class="key-rule">No one finishes.</span> At the round limit, players are ranked by Level Points. Each player banks a percentage of those points as Match Points based on their rank.</li>
+</ul>
+<h4>Match Victory</h4>
+<p>Match Points carry over between levels. If anyone has at least 300 Match Points at the end of a level, the match ends. The highest total wins. Players tied for first share the win.</p>
+</section>
+<section>
+<h2 id="inspiration">Inspiration &amp; Design Intent</h2>
+<p>Long before I played my first video game, my friends and I were already making up all kinds of games with everyday objects. One of them became the basis for <em>The Games We Made</em>.</p>
 <p>We built a track out of mahjong tiles and took turns flicking our marbles along it. If your marble fell off, you had to go back to the start. The first person to cross the finish line won.</p>
 <p>Lying on the floor to play was uncomfortable. The bed was just the right height, so we moved the whole track onto it. I still remember the scolding we got when the adults came home and found the mahjong tiles on the bed.</p>
 <p>We’d usually throw together a rough track and start playing. As we played, we were also testing and designing the game. If a section was too hard, too easy, or just no fun, we’d change it on the spot. Whenever one of us had an idea, the others would build on it. Little by little, both the track and the way we played took shape.</p>
 <p>What I miss most is how naturally playing together turned into creating together. Ideas flowed freely. There was a simple joy in seeing an idea of mine take shape and then watching my friends take it in directions I hadn’t imagined.</p>
 <p>Years later, when I had the skills to make a video game of my own, I wanted to recapture that experience. Two questions guided my design.</p>
+<h3>Two Core Design Questions</h3>
 <ul class="design-questions">
-<li>How could I preserve the relaxed, open-ended feel of designing through play and let players discover new ways to play by building on each other’s ideas?</li>
-<li>How could the digital medium expand the possibilities of the simple marble game we played as kids?</li>
+<li><span>Q1</span> <span>How could I preserve the relaxed, open-ended feel of designing through play and let players discover new ways to play by building on each other’s ideas?</span></li>
+<li><span>Q2</span> <span>How could the digital medium expand the possibilities of the simple marble game we played as kids?</span></li>
 </ul>
-<h3>Gameplay Overview</h3>
-<h4>The Rules in One Sentence</h4>
-<p>Players take turns reshaping a shared track of mahjong tiles and flicking their marbles to earn Level Points, racing to cross the finish line and bank them all as Match Points—once anyone reaches 300 Match Points, the player with the highest total wins.</p>
-<h4>Game Flow</h4>
-<a class="illustration diagram" href="../assets/demo-03/game-flow.png" target="_blank" rel="noopener"><img src="../assets/demo-03/game-flow.png" alt="Choose 2–4 players and a level. Play another level until at least one player reaches 300 Match Points. The Level Editor adds playable custom levels to the level pool." width="3600" height="1332" loading="lazy" decoding="async"></a>
-<p><span class="term">Turns and rounds</span>  Each track counts as one level. Each player controls one marble. A turn is one player’s chance to act. A round ends once everyone has taken a turn.</p>
-<h5>Level Results</h5>
-<ul>
-<li>Someone finishes. Play continues to the end of the round. All players who cross the finish line bank their Level Points in full as Match Points. Everyone else earns 0 Match Points for that level.</li>
-<li>No one finishes. At the round limit, players are ranked by Level Points. Each player banks a percentage of those points as Match Points based on their rank.</li>
-</ul>
-<h5>Match Victory</h5>
-<p>Match Points carry over between levels. If anyone has at least 300 Match Points at the end of a level, the match ends. The highest total wins. Players tied for first share the win.</p>
-<h4>Core Loop</h4>
-<a class="illustration diagram" href="../assets/demo-03/core-loop.png" target="_blank" rel="noopener"><img src="../assets/demo-03/core-loop.png" alt="Plan a move, reshape the track, flick the marble, and resolve collisions and tile effects. The next player takes over with the new track layout and marble positions." width="3600" height="576" loading="lazy" decoding="async"></a>
-<p><span class="term">Reshape the track</span>  Players can change at most one tile per turn. They can draw a new tile and add it to the track, or they can flip an existing tile, stand it on edge, or remove it. Only tiles lying flat and face up can trigger effects.</p>
-<p><span class="term">Flick the marble</span>  Click and hold your marble, then drag away from your target. Pull back farther for a stronger shot. Release to shoot. A marble that falls off the track returns to the start.</p>
 </section>
-
 <section>
-<h2>Designing Through Play</h2>
-<h3>Building the Track Together During Play</h3>
-<h4>How a Level Evolves from Turn to Turn</h4>
-<p>To preserve the feeling of making things up as we played, I made reshaping the track part of the core loop on every turn. Before taking a shot, players can lay a new tile or change an existing one by flipping it, standing it on edge, or removing it. Each change stays in place for the next player to use or modify. Over several rounds, the initial layout becomes a track the players have designed together.</p>
+<h2 id="designing-through-play">Designing Through Play</h2>
+<h3>How the Track Takes Shape During Play</h3>
+<p>To recapture the feeling of inventing a game as we played it, I made reshaping the track part of the core loop. Each change carries over to the next turn.</p>
+<p>The next player can use what others have built or change it further. Over several rounds, the starting layout becomes a track the players have designed together.</p>
 <div class="comparison">
-<a class="illustration" href="../assets/demo-03/start.png" target="_blank" rel="noopener"><img src="../assets/demo-03/start.png" alt="The track at the start of the level" width="696" height="559" loading="lazy" decoding="async"></a>
+<figure>
+<a class="illustration" href="../assets/demo-03/level-1.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-1.png" alt="Start of the Level" width="729" height="697" loading="lazy" decoding="async"></a><figcaption>Start of the Level</figcaption>
+</figure>
 <svg class="progress-arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 22h27V12l17 12-17 12V26H2z"/></svg>
-<a class="illustration" href="../assets/demo-03/end.png" target="_blank" rel="noopener"><img src="../assets/demo-03/end.png" alt="The same track at the end of the level" width="794" height="592" loading="lazy" decoding="async"></a>
+<figure>
+<a class="illustration" href="../assets/demo-03/track-end-v2.png" target="_blank" rel="noopener"><span class="track-crop frame-6"><img src="../assets/demo-03/track-end-v2.png" alt="End of the Level" width="1920" height="1080" loading="lazy" decoding="async"></span></a><figcaption>End of the Level</figcaption>
+</figure>
 </div>
-<h4>Letting Players Try an Idea Right Away</h4>
-<p>In an early version, players reshaped the track after taking their shot. During playtesting, I found that by the time my turn came around again, someone else had often changed the setup. I’d missed my chance to find out whether my idea worked.</p>
-<p>As kids, if we thought of something fun to try, we could move a tile and try it on the spot. I wanted experimenting to feel just as easy in the digital game. I changed the sequence so players could reshape the track just before taking a shot. Players could now test an idea on the same turn, and others could still use or change the setup afterward.</p>
-<h4>One Tile per Turn</h4>
-<p>I wanted players to try ideas right away while leaving room for others to help shape them.</p>
-<p>In playtesting, I found that changing two tiles per turn often let one player build a whole stretch of track exactly as they wanted it. I reduced the limit to one tile per turn.</p>
-<p>Now the next player might inherit a half-built route. They can finish it or put it to a different use. Limiting how much one player could change in a turn gave others a chance to contribute.</p>
+<h3>Letting Players Try an Idea Right Away</h3>
+<p>In an early version, players reshaped the track after taking their shot. During playtesting, I found that by the time my turn came around again, someone else had often changed the layout. I’d missed my chance to find out whether my idea worked.</p>
+<p>As kids, if we thought of something fun to try, we could move a tile and try it on the spot. I wanted experimenting to feel just as easy in the digital game. I changed the sequence so players could reshape the track before taking their shot. Players could then try an idea on the same turn, and others could still use or change the setup on later turns.</p>
+<h3>At Most One Tile per Turn</h3>
+<p>In playtests, I found that with two tile changes per turn, one player could often build an entire stretch of track just as they’d imagined it. How much should one player be able to change in a turn?</p>
+<p>I reduced the limit to one tile per turn. Now, if a plan takes several changes, other players can step in before it’s complete. They can build on the original idea, put an existing setup to a new use, or deliberately disrupt another player’s plans.</p>
+<p>In the opening example, two changes per turn would have let P1 fill a second gap and flip the White Dragon tile face down. With only one change, P1 filled the gap and chose to stop short of the White Dragon tile. By the time P1 could flip it on their next turn, P2 had laid another tile toward the finish.</p>
+<p>I hoped this limit would give everyone a say in how the game took shape. By working together and keeping each other in check, players might discover ways to play that none of them had imagined.</p>
 </section>
-
 <section>
 <h2>Leaving Room for Creativity</h2>
-<h3>Sharing Level Design with Players</h3>
-<h4>What I Left for Players to Decide</h4>
-<p>Building the track is part of the fun. I deliberately left gaps between sections, corners where players could add a wall to bounce a marble off, and open space to extend the track. The players decide together how those routes take shape.</p>
+<h3>Designing the Initial Layout, Leaving the Route to Players</h3>
+<p>When I design a level, my main concern is how long it takes to reach the finish line. If it’s too easy, the level can be nearly over before players get a chance to build together or get in each other’s way. If the finish line stays out of reach for too long, the level drags.</p>
+<p>It’s much harder to predict which way players will go. Sometimes I’ll place a tile with a special effect along a route I think players might take, hoping to add a little surprise to the shot.</p>
+<p>Players can go around that tile, build their own path, or even dismantle an entire stretch of track I laid out. Where the new path leads depends on how the other players change it.</p>
+<p>I hope that through this back-and-forth, players will invent ways to play that I never imagined.</p>
 <div class="levels">
-<a class="illustration" href="../assets/demo-03/level-1.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-1.png" alt="A track with a loop of mahjong tiles on a bed" width="729" height="697" loading="lazy" decoding="async"></a>
-<a class="illustration" href="../assets/demo-03/level-2.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-2.png" alt="A marble on a branching mahjong tile track with a checkered finish" width="845" height="636" loading="lazy" decoding="async"></a>
-<a class="illustration" href="../assets/demo-03/level-3.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-3.png" alt="A track with two long straight sections connected by mahjong tiles" width="711" height="543" loading="lazy" decoding="async"></a>
+<figure>
+<a class="illustration" href="../assets/demo-03/level-1.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-1.png" alt="Starting Layout 01" width="729" height="697" loading="lazy" decoding="async"></a><figcaption>Starting Layout 01</figcaption>
+</figure>
+<figure>
+<a class="illustration" href="../assets/demo-03/level-2.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-2.png" alt="Starting Layout 02" width="845" height="636" loading="lazy" decoding="async"></a><figcaption>Starting Layout 02</figcaption>
+</figure>
+<figure>
+<a class="illustration" href="../assets/demo-03/level-3.png" target="_blank" rel="noopener"><img src="../assets/demo-03/level-3.png" alt="Starting Layout 03" width="711" height="543" loading="lazy" decoding="async"></a><figcaption>Starting Layout 03</figcaption>
+</figure>
 </div>
-<div class="in-play">
-<div>
-<h4>From a Single Tile to a Whole Level</h4>
-<p>Changing a tile during play lets players respond to the situation in front of them. Some ideas, though, start with the layout of an entire level. I used the same code that lets players reshape the track during play to build a separate Level Editor.</p>
-<p>Players can place tiles freely, set the start and finish, and lock individual tiles in place. To make building and testing easier, the editor offers automatic snapping, a tool for laying several tiles at once, and a test marble to try out routes.</p>
-<p>Players can recreate a layout they discovered during a match, save it as a custom level, and pick it from the level pool to play with friends.</p>
+<p class="layout-caption">Players can follow the paths shown here, build new ones, or take existing paths apart.</p>
+<h3>Tools for Designing at Different Scales</h3>
+<div class="in-play editor"><div>
+<p>Changing a tile lets players respond to the situation at hand. Some ideas, though, start with the layout of an entire level. I built a separate Level Editor using the same code that lets players reshape the track during a match.</p>
+<p>Players can place mahjong tiles freely and set the start and finish. They can lay down multiple tiles at once to build a stretch of track. The tiles snap into alignment automatically. To see if a marble can make it around a corner, they can place a test marble nearby, take a shot, and adjust the layout on the spot.</p>
+<p>Players can also lock key tiles so no one can flip them, stand them on edge, or remove them during play. This lets the person designing the level preserve the parts they care about and leave the rest for everyone to reshape as they play.</p>
 </div>
-<a class="illustration" href="../assets/demo-03/level-editor.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/level-editor.gif" alt="Building a track in the Level Editor" width="426" height="240" loading="lazy" decoding="async"></a>
+<figure>
+<a class="illustration" href="../assets/demo-03/level-editor.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/level-editor.gif" alt="Building and testing a track in the Level Editor" width="426" height="240" loading="lazy" decoding="async"></a><figcaption>Building and testing a track in the Level Editor</figcaption>
+</figure>
 </div>
-<h4>How a Chance Discovery Can Outlast a Match</h4>
-<p>When we were kids, we always had to put the mahjong tiles away after we finished playing. If we wanted to play the same track again, we had to rebuild it from memory.</p>
-<p>In the digital game, players can save a level, return to it, and keep revising it. If they stumble on an interesting situation during a match, they can recreate it in a level of its own and experiment with variations.</p>
-<p>An idea that came up in one match can keep evolving long after it ends.</p>
+<h3>How a Chance Discovery Can Outlast a Match</h3>
+<p>As kids, we always had to put the mahjong tiles away after a game. To play on the same track again, we had to rebuild it from memory.</p>
+<p>In the digital game, players can save a level, replay it, and keep refining it. If players stumble on a layout they like during a match, they only need to recreate it by hand once in the Level Editor. They can then save it and pick it from the level pool whenever they want to play it again with friends.</p>
+<p>Players can start from scratch and build as many custom levels as they like. They can also open an official or custom level, change just the part they want to try out, test it on the spot, and save it as a new level.</p>
+<p>An idea that takes shape during a match can keep evolving long after it ends.</p>
 </section>
-
 <section>
 <h2>Expanding the Possibilities of a Single Shot</h2>
-<h4>Turning Motion into Game Mechanics</h4>
+<h3 id="tile-effects">How Can a Digital Game Expand What a Single Shot Can Do?</h3>
 <p>In the game we played as kids, we mostly cared about whether a marble could make its way along the track, whether it fell off, and where it came to rest.</p>
-<p>A digital game can track a marble’s path and state in real time, so even details that are hard to judge by eye can trigger effects. I wanted each stage of a shot to matter.</p>
-<p>I assigned different effects to the symbols already on the mahjong tiles. Only tiles lying flat and face up can trigger effects, so players can switch an effect on or off simply by flipping the tile.</p>
-<table class="tile-effects">
+<p>The digital game tracks the marble’s path and state in real time. Even when it rolls by in a blur, the game can record which tiles it crossed, in what order, and where it stopped.</p>
+<p>I wanted players to think about which tiles to cross as well as where to stop. That’s why I tied each tile’s effect to how the marble moves across it. Rolling over a Characters tile earns points. To score on a Green Dragon tile, players have to judge the strength of the shot so the marble comes to rest on it.</p>
+<p>Only tiles lying flat and face up can trigger effects. Flipping a tile can change how players score without changing the route.</p>
+<table class="tile-effects" aria-labelledby="tile-effects">
 <thead>
 <tr>
 <th scope="col">Tile</th>
-<th scope="col">When it triggers and what it does</th>
-<th scope="col">What players consider</th>
+<th scope="col">When It Triggers and What It Does</th>
+<th scope="col">What Players Consider</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/characters.png" alt="" width="512" height="512" loading="lazy" decoding="async">Characters</div></th>
-<td>Roll over the tile to earn 10 Level Points.</td>
-<td>Which route to take</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/characters.png" alt="Characters tile" width="512" height="512" loading="lazy" decoding="async"><span>Characters</span></div></th>
+<td>Roll over the tile to earn 10 Level Points. Roll off and back on to score again.</td>
+<td>Which route lets me score as I move forward?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/green-dragon.png" alt="" width="512" height="512" loading="lazy" decoding="async">Green Dragon</div></th>
-<td>Come to rest on the tile to earn 30 Level Points.</td>
-<td>How hard to shoot and where to stop</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/green-dragon.png" alt="Green Dragon tile" width="512" height="512" loading="lazy" decoding="async"><span>Green Dragon</span></div></th>
+<td>Come to rest on the tile to earn 30 Level Points. Rolling over it earns nothing.</td>
+<td>Can I get the power just right to stop here?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/bamboo.png" alt="" width="512" height="512" loading="lazy" decoding="async">Bamboo</div></th>
-<td>Roll over this tile to double the next bonus you earn from a Characters or Green Dragon tile this turn.</td>
-<td>Which tiles to cross first</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/bamboo.png" alt="Bamboo tile" width="512" height="512" loading="lazy" decoding="async"><span>Bamboo</span></div></th>
+<td>Roll over Bamboo to double your next score from Characters or Green Dragon this turn. The doubling effect does not stack.</td>
+<td>Which route takes me over Bamboo before I score on Characters or Green Dragon?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/white-dragon.png" alt="" width="512" height="512" loading="lazy" decoding="async">White Dragon</div></th>
-<td>Roll over the tile to lose all your Level Points.</td>
-<td>Whether a route is worth the risk</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/white-dragon.png" alt="White Dragon tile" width="512" height="512" loading="lazy" decoding="async"><span>White Dragon</span></div></th>
+<td>Rolling over the tile clears all your Level Points. Your Match Points stay the same.</td>
+<td>Is this shortcut worth risking all my Level Points?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/dots.png" alt="" width="512" height="512" loading="lazy" decoding="async">Dots</div></th>
-<td>A black hole pulls your marble in. It respawns at the starting point on your next turn.</td>
-<td>How to avoid a hazard or set one up</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/dots.png" alt="Dots tile" width="512" height="512" loading="lazy" decoding="async"><span>Dots</span></div></th>
+<td>The black hole pulls your marble toward the center. If it falls in, it respawns at the start on your next turn. You keep your Level Points.</td>
+<td>Should I go around the black hole or flip the tile to switch it off?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/red-dragon.png" alt="" width="512" height="512" loading="lazy" decoding="async">Red Dragon</div></th>
-<td>Roll over this tile and you may reposition your marble within a limited area after the shot.</td>
-<td>Where to set up for your next shot</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/red-dragon.png" alt="Red Dragon tile" width="512" height="512" loading="lazy" decoding="async"><span>Red Dragon</span></div></th>
+<td>Roll over the tile. Once all marbles stop, you may reposition yours once on a valid spot within three grid spaces of where it stopped.</td>
+<td>Where can I set up a better angle for my next shot?</td>
 </tr>
 <tr>
-<th scope="row"><div class="tile-name"><img src="../assets/demo-03/wind.png" alt="" width="512" height="512" loading="lazy" decoding="async">Wind</div></th>
-<td>Come to rest here to steal up to 30 Level Points from the opponent with the most Level Points.</td>
-<td>Whether the current score gap justifies a detour to steal points</td>
+<th scope="row"><div class="tile-name"><img src="../assets/demo-03/wind.png" alt="Wind tile" width="512" height="512" loading="lazy" decoding="async"><span>Wind</span></div></th>
+<td>Stop here to steal up to 30 Level Points from the opponent with the most Level Points among those who haven’t finished. Tied leaders split the loss.</td>
+<td>Given the score gap, is it worth a detour to steal points?</td>
 </tr>
 </tbody>
 </table>
 <p>Players have to consider which tiles to cross, in what order, and where to stop.</p>
-<h4>Making Each Shot Easy to Follow</h4>
+<h3>How Do Automatic Scoring and Immediate Feedback Help Players Follow Each Shot?</h3>
+<div class="in-play feedback"><div>
 <p>As I added more tile effects, a single shot could trigger several in quick succession.</p>
 <p>To help players follow the chain of events, a short message floats up beside the marble each time it triggers an effect. Every player’s Level Points update in real time.</p>
+</div>
+<a class="illustration" href="../assets/demo-03/tile-feedback.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/tile-feedback.gif" alt="P1 rolls over Bamboo and stops on Green Dragon. A multiplier appears above the marble, and the scoreboard updates to 60 Level Points." width="704" height="396" loading="lazy" decoding="async"></a>
+</div>
 </section>
-
 <section>
 <h2>Emergent Gameplay</h2>
-<h3>When Players Invent Their Own Ways to Play</h3>
 <div class="in-play">
 <div>
-<p>On a shared track, one player’s move changes everyone else’s options. Opponents can make use of a path you built for yourself, an obstacle you put in their way, or even the spot where your marble came to rest. Track changes, collisions, and the positions of the marbles can combine in unexpected ways. You might use another marble as a brake, turn a gap into a trap, or accidentally knock an opponent across the finish line.</p>
-<p>I wanted to design rules that players could combine freely, so that responding to one another would lead them to discover new ways to play.</p>
+<p>On a shared track, one player’s move changes everyone else’s options. Opponents can use a path you built for yourself, an obstacle you put in their way, or even the spot where your marble came to rest.</p>
+<p>You might use another marble as a brake, turn a gap into a trap, or accidentally knock a rival across the finish line. These plays emerge from how players reshape the track, where their marbles stop, and how they collide.</p>
 </div>
-<a class="illustration" href="../assets/demo-03/multiplayer.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/multiplayer.gif" alt="Players taking turns on a shared track" width="426" height="240" loading="lazy" decoding="async"></a>
+<a class="illustration" href="../assets/demo-03/emergent-play.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/emergent-play.gif" alt="Clips from three- and four-player matches. In the first clip, the red marble knocks the blue marble off a Green Dragon tile." width="704" height="396" loading="lazy" decoding="async"></a>
 </div>
+<h3>Using Another Marble as a Brake</h3>
+<p>In the opening shot of the montage, P2 aims to knock P1’s blue marble off the track and use the impact to bring the red marble to rest on the Green Dragon tile for points.</p>
+<figure class="brake">
+<a class="illustration" href="../assets/demo-03/marble-brake.gif" target="_blank" rel="noopener"><img src="../assets/demo-03/marble-brake.gif" alt="On the left, an upright tile stops P1’s blue marble on Green Dragon. On the right, P2 removes the backstop, knocks the blue marble aside and comes to rest on the same tile." width="880" height="436" loading="lazy" decoding="async"></a>
+</figure>
+<p>I wanted to design rules that players could combine freely, discovering new ways to play as they responded to one another’s moves.</p>
 </section>
-
 <section>
 <h2>Making Experimentation Worthwhile</h2>
-<h3>Giving Players a Reason to Try Their Ideas</h3>
-<h4>When Racing Left Little Room to Experiment</h4>
-<p>In an early version, some levels had a limit of just three rounds. Finishing first also earned a bonus of 100 Match Points, a third of the winning score.</p>
-<p>In my own playtests, I started calculating exactly how far I had to travel with each shot. Taking a detour, messing with another player, or trying a new tactic all felt too costly. Even when I thought it would be fun to knock both our marbles off the track, I rarely took the risk.</p>
-<p>I realized that giving players the freedom to experiment doesn’t mean they’ll want to use it.</p>
-<h4>Rewarding More Than Speed</h4>
-<p>I removed the bonus for finishing first and tied scoring to the race through a two-tier system.</p>
-<ul>
-<li>Level Points determine how many Match Points a player stands to gain.</li>
-<li>Crossing the finish line guarantees that players bank all their Level Points. Whoever crosses first also decides which round will be the last.</li>
-</ul>
-<p>Players must weigh a quick finish against spending extra turns collecting points or disrupting an opponent’s plans.</p>
-<div class="wind-example">
-<img src="../assets/demo-03/wind.png" alt="Wind tile" width="512" height="512" loading="lazy" decoding="async">
-<div>
-<h5>Stealing Points with a Wind Tile</h5>
-<p>Suppose both players have 200 Match Points, just 100 short of a win. P1 has 80 Level Points and P2 has 120. Both can reach the finish line this round. P1 goes first.</p>
-</div>
-</div>
-<table class="points">
+<p>In an early version, some levels lasted just three rounds. The first player to cross the finish line earned a bonus of 100 Match Points, a third of the score needed to win the match.</p>
+<p>When I tested these levels, I found myself calculating exactly how far I had to travel with each shot. Taking a detour, messing with an opponent, or trying a new tactic felt too costly. Even when knocking both our marbles off the track sounded like fun, I rarely took the risk.</p>
+<p>I realized that players could have the freedom to experiment and still have little reason to try.</p>
+<h3>Rebalancing Rewards to Encourage Strategies Beyond Racing</h3>
+<p>I removed the bonus for finishing first. The link between Level Points and Match Points gave players a reason to care both about scoring and about when to finish.</p>
+<p><span class="key-rule">Earning Level Points</span> determines how much a player stands to gain.</p>
+<p><span class="key-rule">Crossing the finish line</span> lets players bank all their Level Points. The first to finish also determines when the level ends.</p>
+<p>Players have to weigh finishing quickly against spending extra turns earning points or getting in an opponent’s way.</p>
+<h4 id="worked-example">How Finishing First Can Cost You the Match <span class="worked-label">Wind Tile · Worked Example</span></h4>
+<div class="wind-example"><img src="../assets/demo-03/wind.png" alt="Wind tile" width="512" height="512" loading="lazy" decoding="async"><p><span class="term">Wind</span> Stop on this tile before your opponent finishes to steal up to 30 Level Points from them.</p></div>
+<p>Each player has 200 Match Points, 100 short of a win. P1 has 80 Level Points and P2 has 120. P1 goes first and can either finish now or take a detour to steal points on the Wind tile.</p>
+<p>Assume P2 finishes this round either way and neither score changes except through the Wind tile.</p>
+<table class="points" aria-labelledby="worked-example">
 <thead>
 <tr>
 <th scope="col">P1’s choice</th>
-<th scope="col">P1’s total<br>
-Match Points</th>
-<th scope="col">P2’s total<br>
-Match Points</th>
-<th scope="col">Outcome</th>
+<th scope="col">Finish now</th>
+<th scope="col">Steal 30 Level Points</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">P1 crosses the finish line. P2 follows.</th>
-<td>280</td>
-<td>320</td>
-<td>P2 wins</td>
+<th scope="row">Level Points (P1 vs. P2)</th>
+<td>80 : 120</td>
+<td>110 : 90</td>
 </tr>
 <tr>
-<th scope="row">P1 stops on a Wind tile and steals 30 Level Points. P2 finishes.</th>
-<td>200</td>
-<td>290</td>
+<th scope="row">P1’s total Match Points</th>
+<td>200 + 80 = 280</td>
+<td>200 + 0 = 200</td>
+</tr>
+<tr>
+<th scope="row">P2’s total Match Points</th>
+<td>200 + 120 = 320</td>
+<td>200 + 90 = 290</td>
+</tr>
+<tr>
+<th scope="row">Outcome</th>
+<td>P2 wins the match</td>
 <td>The match continues</td>
 </tr>
 </tbody>
 </table>
-<p>After the steal, P1 has 110 Level Points but banks none because the marble never crosses the finish line. P2 banks the remaining 90 for a total of 290 Match Points, just 10 short of a win.</p>
-<p>Even with a clear shot at the finish, P1 has a reason to give up this level’s points. Keeping the match alive gives P1 a chance to turn things around on the next level.</p>
-<p>If an opponent is far from the finish, crossing early can stop them from banking any points.</p>
-<p>Choosing when to finish becomes part of how players outmaneuver each other.</p>
-<h4>Lowering the Cost of Trying Something New</h4>
-<p>I also raised the round limits to give players more time to try different tactics.</p>
-<p>I considered removing the limit entirely, but players could keep tearing up the track and bring the game to a standstill. I settled on more generous limits.</p>
-<table class="rounds">
+<p>P1 uses this turn to steal 30 Level Points. P2 then crosses the finish line, so the level ends before P1 gets another turn. P1 can’t bank any of the 110 Level Points. P2 banks the remaining 90, falling 10 Match Points short of victory.</p>
+<p>P1 trades the chance to bank 80 Match Points now for a shot at a comeback in the next level.</p>
+<p>If P2 can’t finish this round, crossing the line now lets P1 bank all 80 Level Points and prevents P2 from banking any of the 120.</p>
+<p>Whether P1 should finish now depends on whether P2 can catch up.</p>
+<h3>Raising the Round Limit to Give Players Time to Experiment</h3>
+<p>Alongside the changes to scoring, I raised the round limit to give players more time to try different strategies.</p>
+<p>I considered removing the limit entirely, but players could keep tearing up the track and bring the match to a standstill. I settled on a more generous limit based on the number of players.</p>
+<p>If no one finishes by the end of the last round, the game ranks players by Level Points. Each player’s rank determines the percentage they bank as Match Points. Even the leader can bank at most 60%. Players still have to cross the finish line to bank the full amount.</p>
+<h4 id="conversion-rates">Round Limits and Conversion Rates When No One Finishes</h4>
+<table class="rounds" aria-labelledby="conversion-rates">
 <thead>
 <tr>
 <th scope="col">Players</th>
-<th scope="col">2</th>
-<th scope="col">3</th>
-<th scope="col">4</th>
+<th scope="col">Round limit</th>
+<th scope="col">1st</th>
+<th scope="col">2nd</th>
+<th scope="col">3rd</th>
+<th scope="col">4th</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row">Round limit</th>
+<th scope="row">2</th>
 <td>18</td>
+<td>60%</td>
+<td>0%</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">3</th>
 <td>15</td>
+<td>60%</td>
+<td>30%</td>
+<td>0%</td>
+<td>—</td>
+</tr>
+<tr>
+<th scope="row">4</th>
 <td>12</td>
+<td>60%</td>
+<td>40%</td>
+<td>20%</td>
+<td>0%</td>
 </tr>
 </tbody>
 </table>
-<p>If no one finishes, players bank a share of their Level Points based on their rank.</p>
-<p>The round limit is meant mainly to break stalemates. When players spot an interesting possibility, I want them to feel free to change course and try it just to see what happens.</p>
+<p><span class="term">Tied ranks</span> Players with the same score share a rank. If two players tie for first, the next player ranks third. Fractional Match Points are rounded down.</p>
+<p><span class="term">Ties for last place</span> Players tied for last each bank 60% of their Level Points in a two-player match, 30% in a three-player match, or 20% in a four-player match. This also applies when everyone ties.</p>
+<p>I wanted the round limit to serve mainly as a way to break stalemates. When players spot an interesting possibility, I hope they still feel free to stray from their plans and see what happens.</p>
 </section>
-
 <section>
 <h2>Reflection &amp; Future Directions</h2>
 <p>Looking back, I made two changes that seem to pull in opposite directions. I reduced the number of tiles each player could change per turn and increased the number of rounds available in each level. The first left room for others to contribute. The second gave everyone time to try out their ideas.</p>
 <p>I came to see that creating together takes both freedom and the right mix of limits and incentives. As a designer, I want to write rules that give players more ways to interact, then leave it to them to invent their own ways to play.</p>
-<h4>The Possibilities and Limits of a Digital Adaptation</h4>
+<h3>The Possibilities and Limits of a Digital Adaptation</h3>
 <p>In the digital version, the path a marble takes, the order in which it triggers tile effects, and the shifting score gaps between players all shape how the game is played. Each adds new possibilities to what began as a simple race to the finish.</p>
 <p>Writing the rules into code also meant giving up some of the freedom we had as kids. Back then, we could talk things over and change the rules whenever we liked. Today, players can still design the track together, but they have to play by the rules I’ve written.</p>
-<h4>Giving Players More Control Over the Game</h4>
+<h3>Giving Players More Control Over the Game</h3>
 <p>I’d like players to be able to save the track they’ve built together directly from a match. Over time, I’d also like to let them customize how they score points, what it takes to win, and what each tile does.</p>
 <p>In future multiplayer playtests, I want to see how players build on one another’s ideas and whether they’re willing to take a shot just to try something interesting, even when it might not help them win.</p>
 <p>What I miss most about those days is the joy of discovering that, somewhere along the way, we’d invented a new game just by playing together. The ideas and the fun came naturally. One of us would pick up where another left off, and new possibilities would keep opening up.</p>
-<p>That’s the feeling I want players to experience in The Games We Made. It’s also the feeling I hope to hold on to as I keep making games.</p>
+<p>That’s the feeling I want players to experience in <em>The Games We Made</em>. It’s also the feeling I hope to hold on to as I keep making games.</p>
 </section>
 </article>
 <script src="../demo-02.js" defer></script>
